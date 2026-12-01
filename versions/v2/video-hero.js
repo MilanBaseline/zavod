@@ -53,7 +53,7 @@ gallery.onpointerdown=e=>{if(e.target.closest('button'))return;if(e.button!==0||
 gallery.onpointermove=e=>{if(e.pointerId!==held)return;const now=performance.now(),delta=(x-e.clientX)/step;target+=delta;velocity=Math.max(-.007,Math.min(.007,delta/Math.max(8,now-stamp)));x=e.clientX;stamp=now};
 gallery.onlostpointercapture=()=>{held=null;if(performance.now()-stamp>100)velocity=0};
 const clip=q('#mask path');let curl=0;
-function paint(now){const dt=Math.min(40,now-last);last=now;
+const paint=(now)=>{const dt=Math.min(40,now-last);last=now;
  if(!dialog.open){if(held===null){if(!less.matches){target+=dt*(.000047+velocity);velocity*=Math.exp(-dt/115)}else velocity=0}pos+=(target-pos)*(less.matches?1:1-Math.exp(-dt/(held===null?85:32)))}
  const dragging=held!==null && now-stamp<=90;
  const speed=dragging?Math.min(1,Math.abs(velocity)*step/.9):0;

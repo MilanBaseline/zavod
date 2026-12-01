@@ -10,6 +10,7 @@ import { useReveal } from './lib/reveal'
 import { useOrbitIn } from './lib/orbitIn'
 import { useScrollFill } from './lib/scrollFill'
 import { useDesktopZoom } from './lib/zoom'
+import VideoHero, { VIDEO_HERO } from './components/VideoHero'
 const imgVector = "./assets/imgVector.png";
 const imgFotografijaRestauracije1 = "./assets/imgFotografijaRestauracije1.png";
 const imgFrame = "./assets/imgFrame.jpg";
@@ -95,7 +96,11 @@ export default function Home() {
   useScrollFill('503:239')
   useDesktopZoom('503:47')
   return (
+    <>
+    {/* v2/v3: the video hero sits outside the zoomed page so it keeps its own screen-size layout */}
+    {VIDEO_HERO && <VideoHero />}
     <div className="bg-white content-stretch flex flex-col items-center relative size-full" data-node-id="503:47" data-name="Home">
+      {!VIDEO_HERO && (
       <div className="h-[calc(100svh/var(--z,1))] min-h-[640px] overflow-clip relative shrink-0 w-full" data-node-id="503:784" data-name="Preloader">
         <div className="absolute content-stretch flex flex-col h-[calc(100svh/var(--z,1))] min-h-[640px] isolate items-center left-0 top-0 w-full" data-node-id="503:794" data-name="Hero frame">
           <div className="bg-white content-stretch flex gap-[10px] h-[64px] items-center justify-end p-[16px] relative shrink-0 w-full z-[2]" data-node-id="503:795" data-name="Hero">
@@ -170,6 +175,7 @@ export default function Home() {
           </div>
         </div>
       </div>
+      )}
       <div className="bg-white content-stretch flex h-[980px] items-center justify-center overflow-clip px-[126px] py-[44px] relative shrink-0 w-full" data-node-id="503:79">
         <div className="content-stretch flex gap-[84px] h-full items-center relative shrink-0 w-[1280px]" data-node-id="503:80">
           <div className="content-stretch flex flex-[1_0_0] flex-col gap-[24px] h-full items-start justify-center min-w-px p-[24px] relative" data-node-id="503:81">
@@ -1006,5 +1012,6 @@ export default function Home() {
         </div>
       </div>
     </div>
+    </>
   );
 }

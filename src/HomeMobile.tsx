@@ -9,6 +9,7 @@ import { StepsScrollMobile } from './components/StepsScroll'
 import { useReveal } from './lib/reveal'
 import { useOrbitIn } from './lib/orbitIn'
 import { useScrollFill } from './lib/scrollFill'
+import VideoHero, { VIDEO_HERO } from './components/VideoHero'
 
 /**
  * Mobile layout (< 768px), built from the Figma frame "Home — Mobile 390" (351:933).
@@ -109,6 +110,8 @@ export default function HomeMobile() {
   return (
     <div className="home-m bg-white content-stretch flex flex-col items-center relative w-full overflow-x-clip" data-node-id="351:933">
       {/* ---------- Header + hero ---------- */}
+      {VIDEO_HERO && <VideoHero />}
+      {!VIDEO_HERO && (
       <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="351:935" data-reveal-now>
         <div className="bg-white content-stretch flex gap-[10px] h-[48px] items-center justify-end px-[24px] py-[16px] relative shrink-0 w-full z-[2]" data-node-id="351:936">
           <div className="absolute bg-white content-stretch flex items-center left-0 p-[16.923px] rounded-bl-[67.692px] rounded-br-[67.692px] top-0">
@@ -167,6 +170,7 @@ export default function HomeMobile() {
           </div>
         </div>
       </div>
+      )}
 
       {/* ---------- Reserve chart ---------- */}
       <div className="bg-white content-stretch flex items-center justify-center overflow-clip px-[20px] py-[56px] relative shrink-0 w-full" data-node-id="351:965">

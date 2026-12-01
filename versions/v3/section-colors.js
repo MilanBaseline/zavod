@@ -24,7 +24,8 @@
     if (!pending) { pending = true; requestAnimationFrame(paint); }
   }
   function bind() {
-    const next = root.firstElementChild;
+    // desktop: the video hero sits before the page root, so pick the page itself
+    const next = root.querySelector(':scope > [data-node-id="503:47"]') || root.querySelector(':scope > .home-m');
     if (!next || next === page) return;
     page = next;
     const base = color(page) || color(document.body);

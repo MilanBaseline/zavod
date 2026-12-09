@@ -2,7 +2,7 @@ import ReserveChart from './components/ReserveChart'
 import Popups from './components/Popups'
 import PulseHeart from './components/PulseHeart'
 import HeroPeople, { HERO_PEOPLE_ENABLED } from './components/HeroPeople'
-import HeroSlider from './components/HeroSlider'
+import HeroSlider, { ArrowLink } from './components/HeroSlider'
 import FieldLocations from './components/FieldLocations'
 import CrveniKrst from './components/CrveniKrst'
 import StepsScroll from './components/StepsScroll'
@@ -392,9 +392,12 @@ export default function Home() {
               <p className="[word-break:break-word] font-['Archivo_Variable'] font-light leading-[1.2] text-[#483434] text-[40px] tracking-[-0.72px] pb-[28px] border-b border-[#e6e2d6]" style={{ fontVariationSettings: '"wdth" 100' }}>
                 Saznaj kome pomažeš
               </p>
-              <div className="flex flex-col font-['Archivo_Variable'] font-normal text-[#483434] text-[26px] tracking-[-0.5px] pt-[30px]" data-node-id="503:298" style={{ fontVariationSettings: '"wdth" 100' }}>
+              <div className="flex flex-col font-['Archivo_Variable'] font-normal text-[#483434] text-[26px] tracking-[-0.5px] pt-[30px] max-w-[420px]" data-node-id="503:298" style={{ fontVariationSettings: '"wdth" 100' }}>
                 <p className="leading-[1.35]">Krv koju daješ pomaže ljudima tokom operacija, onkološkog lečenja, nakon povreda i u drugim situacijama u kojima je transfuzija deo lečenja.</p>
                 <p className="leading-[1.35]">Iza svake od tih situacija je osoba kojoj tvoja pomoć mnogo znači.</p>
+              </div>
+              <div className="mt-auto pt-[30px] border-t border-[#e6e2d6]">
+                <ArrowLink label="Saznaj kome pomažeš" />
               </div>
             </div>
           </div>

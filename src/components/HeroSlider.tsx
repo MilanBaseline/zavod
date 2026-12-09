@@ -52,6 +52,18 @@ const AUTO_MS = 6000
 
 const vw = { fontVariationSettings: '"wdth" 100' } as const
 
+/** text link with a dark round arrow, used under both columns of the Tihi heroji card */
+export function ArrowLink({ label, mobile = false }: { label: string; mobile?: boolean }) {
+  return (
+    <div className="flex items-center gap-[18px] cursor-pointer w-fit">
+      <p data-reveal-auto className={`font-['DM_Sans_Variable'] font-normal leading-[normal] text-[#483434] whitespace-nowrap ${mobile ? 'text-[16px]' : 'text-[18px]'}`}>{label}</p>
+      <span aria-hidden className="inline-flex items-center justify-center size-[20px] rounded-full bg-[#483434] shrink-0">
+        <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1 5h7.5M5.5 2 8.5 5l-3 3" stroke="#fff" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
+      </span>
+    </div>
+  )
+}
+
 export default function HeroSlider({ mobile = false }: { mobile?: boolean }) {
   const rootRef = useRef<HTMLDivElement>(null)
   const textRefs = useRef<(HTMLDivElement | null)[]>([])
@@ -175,10 +187,13 @@ export default function HeroSlider({ mobile = false }: { mobile?: boolean }) {
   if (mobile) {
     return (
       <div ref={rootRef} data-reveal-manual className="flex flex-col items-start relative shrink-0 w-full" data-node-id="351:1165">
-        <div className="w-full pb-[14px] border-b border-[#e6e2d6]">{heading('text-[28px]')}</div>
-        {photos('mt-[16px] w-full h-[320px] rounded-[12px] [clip-path:inset(0_round_12px)]')}
-        <div className="grid items-start w-full mt-[16px]">{texts(true)}</div>
+        <div className="w-full">{heading('text-[28px]')}</div>
+        {photos('mt-[16px] w-full h-[220px] rounded-[12px] [clip-path:inset(0_round_12px)]')}
+        <div className="grid items-start w-full mt-[16px] pt-[14px] border-t border-[#e6e2d6]">{texts(true)}</div>
         <div className="mt-[28px]">{dots}</div>
+        <div className="w-full mt-[12px] pt-[24px] border-t border-[#e6e2d6]">
+          <ArrowLink label="Upoznaj tihe heroje" mobile />
+        </div>
       </div>
     )
   }
@@ -187,7 +202,7 @@ export default function HeroSlider({ mobile = false }: { mobile?: boolean }) {
     <div
       ref={rootRef}
       data-reveal-manual
-      className="grid grid-cols-[361px_203px] grid-rows-[auto_250px] gap-x-[126px] relative shrink-0"
+      className="grid grid-cols-[361px_203px] grid-rows-[auto_250px_auto] gap-x-[126px] relative shrink-0"
       data-node-id="503:279"
     >
       <div className="col-1 row-1 pb-[28px] border-b border-[#e6e2d6]">{heading('text-[40px]')}</div>
@@ -196,6 +211,9 @@ export default function HeroSlider({ mobile = false }: { mobile?: boolean }) {
         {dots}
       </div>
       {photos('col-2 row-2 h-[250px] w-[203px]')}
+      <div className="col-[1/3] row-3 mt-[24px] pt-[30px] border-t border-[#e6e2d6]">
+        <ArrowLink label="Upoznaj tihe heroje" />
+      </div>
     </div>
   )
 }

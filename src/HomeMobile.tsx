@@ -1,7 +1,7 @@
 import ReserveChart from './components/ReserveChart'
 import PulseHeart from './components/PulseHeart'
 import HeroPeople, { HERO_PEOPLE_ENABLED } from './components/HeroPeople'
-import HeroSlider from './components/HeroSlider'
+import HeroSlider, { ArrowLink } from './components/HeroSlider'
 import FieldLocations from './components/FieldLocations'
 import Popups from './components/Popups'
 import CrveniKrst from './components/CrveniKrst'
@@ -278,8 +278,8 @@ export default function HomeMobile() {
         <div className="bg-[#fffbe3] flex flex-col items-start px-[24px] pt-[32px] pb-[36px] relative rounded-[16px] shrink-0 w-full">
           <div className="flex flex-col gap-[16px] items-start relative shrink-0 w-full">
             <Pill label="Tihi Heroji" />
-            <p className="[word-break:break-word] font-['Archivo_Variable'] font-light leading-[1.05] relative shrink-0 text-[#483434] text-[36px] tracking-[-0.72px] w-full" style={vw}>
-              Iza svakog davanja su ljudi
+            <p className="[word-break:break-word] font-['Archivo_Variable'] font-light leading-[1.02] relative shrink-0 text-[#483434] text-[44px] tracking-[-0.72px] w-full" style={vw}>
+              Iza svakog<br />davanja su ljudi
             </p>
             <p className="[word-break:break-word] font-['DM_Sans_Variable'] font-normal leading-[1.35] opacity-60 relative shrink-0 text-[#483434] text-[18px] tracking-[-0.09px] w-full">
               Tihi heroji su ljudi poput tebe. Ljudi koji izdvoje vreme da pomognu nekome koga možda nikada neće upoznati. Upoznaj ljude koji daju krv i saznaj kome njihovo davanje pomaže.
@@ -293,8 +293,11 @@ export default function HomeMobile() {
               Saznaj kome pomažeš
             </p>
             <div className="flex flex-col font-['Archivo_Variable'] font-normal text-[#483434] text-[20px] tracking-[-0.5px] pt-[14px]" style={vw}>
-              <p className="leading-[1.15]">Krv koju daješ pomaže ljudima tokom operacija, onkološkog lečenja, nakon povreda i u drugim situacijama u kojima je transfuzija deo lečenja.</p>
-              <p className="leading-[1.15]">Iza svake od tih situacija je osoba kojoj tvoja pomoć mnogo znači.</p>
+              <p className="leading-[1.22]">Krv koju daješ pomaže ljudima tokom operacija, onkološkog lečenja, nakon povreda i u drugim situacijama u kojima je transfuzija deo lečenja.</p>
+              <p className="leading-[1.22]">Iza svake od tih situacija je osoba kojoj tvoja pomoć mnogo znači.</p>
+            </div>
+            <div className="mt-[14px] pt-[24px] border-t border-[#e6e2d6]">
+              <ArrowLink label="Saznaj kome pomažeš" mobile />
             </div>
           </div>
         </div>

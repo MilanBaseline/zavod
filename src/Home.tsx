@@ -323,7 +323,10 @@ export default function Home() {
                   <p className="font-['DM_Sans_Variable'] font-bold leading-[normal] relative shrink-0 text-[28px] text-white tracking-[-1px] w-full">{c.title}</p>
                   <p className="font-['DM_Sans_Variable'] font-normal leading-[1.6] relative shrink-0 text-[#e6e6e6] text-[15px] text-balance w-full">{c.text}</p>
                 </div>
-                <p className="font-['DM_Sans_Variable'] font-normal leading-[normal] relative shrink-0 text-[18px] text-white">Saznaj više</p>
+                <div className="flex items-center gap-[14px] relative shrink-0">
+                  <p className="font-['DM_Sans_Variable'] font-normal leading-[normal] relative shrink-0 text-[18px] text-white">Saznaj više</p>
+                  <span aria-hidden className="inline-flex items-center justify-center size-[20px] rounded-full bg-white"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1 5h7.5M5.5 2 8.5 5l-3 3" stroke="#111" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg></span>
+                </div>
               </div>
             ))}
           </div>
@@ -359,8 +362,8 @@ export default function Home() {
             <img alt="" className="absolute h-[142.19%] left-0 max-w-none top-[-42.21%] w-full" src={imgFrame2131329957} />
           </div>
         </div>
-        <div className="bg-[#fffbe3] content-stretch flex flex-col gap-[44px] items-start p-[48px] relative rounded-[14px] shrink-0 w-full max-w-[1520px] self-center" data-node-id="503:271">
-          <div className="content-stretch flex flex-col gap-[24px] items-start justify-center p-[32px] relative shrink-0 w-full" data-node-id="503:272" data-name="Container">
+        <div className="bg-[#fffbe3] flex flex-col gap-[88px] items-start px-[80px] pt-[88px] pb-[64px] relative rounded-[14px] shrink-0 w-full max-w-[1520px] self-center" data-node-id="503:271">
+          <div className="flex flex-col gap-[24px] items-start relative shrink-0 w-full" data-node-id="503:272">
             <div className="border border-[rgba(226,226,226,0.3)] border-solid content-stretch flex gap-[10px] h-[26px] items-center justify-center pl-[10px] pr-[16px] py-[2px] relative rounded-[39px] shrink-0" data-node-id="503:273">
               <div className="relative shrink-0 size-[2px]" data-node-id="503:274">
                 <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgEllipse46} />
@@ -369,29 +372,25 @@ export default function Home() {
                 Tihi Heroji
               </p>
             </div>
-            <p className="[word-break:break-word] font-['Archivo_Variable'] font-light leading-[55.2px] relative shrink-0 text-[#483434] text-[48px] text-center tracking-[-0.72px] whitespace-nowrap" data-node-id="503:276" style={{ fontVariationSettings: '"wdth" 100' }}>
-              Iza svakog davanja su ljudi.
+            <p className="[word-break:break-word] font-['Archivo_Variable'] font-light leading-[1.2] relative shrink-0 text-[#483434] text-[56px] tracking-[-0.72px] whitespace-nowrap" data-node-id="503:276" style={{ fontVariationSettings: '"wdth" 100' }}>
+              Iza svakog davanja su ljudi
             </p>
-            <p className="[word-break:break-word] font-['DM_Sans_Variable'] font-normal leading-[22.5px] opacity-60 relative shrink-0 text-[#483434] text-[18px] text-balance tracking-[-0.09px] w-[856px]" data-node-id="503:277">
-              Tihi heroji su ljudi poput tebe. Ljudi koji izdvoje vreme da pomognu nekome koga možda nikada neće upoznati. Ovde njihove priče susreću priče ljudi kojima krv pomaže.
+            <p className="[word-break:break-word] font-['DM_Sans_Variable'] font-normal leading-[1.3] opacity-60 relative shrink-0 text-[#483434] text-[18px] tracking-[-0.09px] w-[740px]" data-node-id="503:277">
+              Tihi heroji su ljudi poput tebe. Ljudi koji izdvoje vreme da pomognu nekome koga možda nikada neće upoznati. Upoznaj ljude koji daju krv i saznaj kome njihovo davanje pomaže.
             </p>
           </div>
-          <div className="content-stretch flex gap-[48px] items-start relative shrink-0 w-full" data-node-id="503:278">
-            <HeroSlider />
-            <div className="relative self-stretch shrink-0 w-0" data-node-id="503:294">
-              <div className="absolute inset-[0_-0.5px]">
-                <img alt="" className="block max-w-none size-full" src={imgVector487} />
-              </div>
+          <div className="flex items-stretch relative shrink-0 w-full" data-node-id="503:278">
+            <div className="flex-1 pr-[80px]">
+              <HeroSlider />
             </div>
-            <div className="content-stretch flex flex-[1_0_0] flex-col items-center justify-center min-w-px p-[32px] relative" data-node-id="503:295" data-name="Container">
-              <div className="[word-break:break-word] content-stretch flex flex-col font-normal gap-[32px] items-start justify-end pt-[12px] relative shrink-0 text-black w-full" data-node-id="503:296">
-                <p className="font-['DM_Sans_Variable'] leading-[1.5] opacity-60 relative shrink-0 text-[24px] text-balance w-full" data-node-id="503:297">
-                  Saznaj kome pomažeš
-                </p>
-                <div className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] flex flex-col font-['Archivo_Variable'] justify-end leading-[0] relative shrink-0 text-[32px] tracking-[-0.72px] w-full whitespace-pre-wrap" data-node-id="503:298" style={{ fontVariationSettings: '"wdth" 100' }}>
-                  <p className="leading-[1.3] mb-0 text-balance">{`Krv koju daješ pomaže ljudima tokom operacija, onkološkog lečenja, nakon povreda i u drugim situacijama u kojima je transfuzija deo lečenja. `}</p>
-                  <p className="leading-[1.3] text-balance">{`Iza svake od tih situacija je osoba kojoj tvoja pomoć mnogo znači. `}</p>
-                </div>
+            <div className="w-px shrink-0 bg-[#e6e2d6]" />
+            <div className="w-[588px] shrink-0 pl-[80px] flex flex-col" data-node-id="503:295">
+              <p className="[word-break:break-word] font-['Archivo_Variable'] font-light leading-[1.2] text-[#483434] text-[40px] tracking-[-0.72px] pb-[28px] border-b border-[#e6e2d6]" style={{ fontVariationSettings: '"wdth" 100' }}>
+                Saznaj kome pomažeš
+              </p>
+              <div className="flex flex-col font-['Archivo_Variable'] font-normal text-[#483434] text-[26px] tracking-[-0.5px] pt-[30px]" data-node-id="503:298" style={{ fontVariationSettings: '"wdth" 100' }}>
+                <p className="leading-[1.35]">Krv koju daješ pomaže ljudima tokom operacija, onkološkog lečenja, nakon povreda i u drugim situacijama u kojima je transfuzija deo lečenja.</p>
+                <p className="leading-[1.35]">Iza svake od tih situacija je osoba kojoj tvoja pomoć mnogo znači.</p>
               </div>
             </div>
           </div>

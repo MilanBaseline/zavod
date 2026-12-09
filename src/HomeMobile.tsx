@@ -231,9 +231,72 @@ export default function HomeMobile() {
                 <p className={`font-['DM_Sans_Variable'] font-bold leading-[normal] relative shrink-0 text-[22px] tracking-[-0.75px] w-full ${c.titleColor}`}>{c.title}</p>
                 <p className={`font-['DM_Sans_Variable'] font-normal leading-[1.6] relative shrink-0 text-[13px] text-balance w-full ${c.textColor}`}>{c.text}</p>
               </div>
-              <p className="font-['DM_Sans_Variable'] font-normal leading-[normal] relative shrink-0 text-[16px] text-white">Saznaj više</p>
+              <div className="flex items-center gap-[14px] relative shrink-0">
+                <p className="font-['DM_Sans_Variable'] font-normal leading-[normal] relative shrink-0 text-[16px] text-white">Saznaj više</p>
+                <span aria-hidden className="inline-flex items-center justify-center size-[20px] rounded-full bg-white"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1 5h7.5M5.5 2 8.5 5l-3 3" stroke="#111" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg></span>
+              </div>
             </div>
           ))}
+        </div>
+      </div>
+
+      {/* ---------- Svakih minut i po ---------- */}
+      <div className="bg-white content-stretch flex flex-col gap-[32px] items-center overflow-clip px-[20px] py-[150px] relative shrink-0 w-full" data-node-id="351:1123">
+        <p className="[word-break:break-word] font-['DM_Sans_Variable'] font-normal leading-[1.45] opacity-62 relative shrink-0 text-[20px] text-balance text-black text-center tracking-[-0.09px] w-full">
+          Svakih minut i po, nekome je potrebna krv.
+        </p>
+        <p className="[word-break:break-word] font-['Archivo_Variable'] font-light leading-[1.3] relative shrink-0 text-[#a9a9a9] text-[32px] text-balance text-center tracking-[-0.72px] w-full" data-node-id="351:1125" style={vw}>
+          Svakog dana u Srbiji potrebno je oko 1.000 jedinica krvi. Iza svake potrebe je osoba kojoj davalac poput tebe može da pomogne.
+        </p>
+        <Popups />
+      </div>
+
+      {/* ---------- Put krvi ---------- */}
+      <div className="content-stretch flex flex-col items-center px-[20px] py-[100px] relative shrink-0 w-full" data-node-id="351:1131">
+        <div className="bg-white content-stretch flex flex-col gap-[64px] items-center p-[20px] relative shrink-0 w-full">
+          <div className="content-stretch flex flex-col gap-[20px] items-center py-[20px] relative shrink-0 w-full">
+            <Pill label="Put Krvi" />
+            <p className="[word-break:break-word] font-['Archivo_Variable'] font-light leading-[1.2] relative shrink-0 text-[#483434] text-[32px] text-balance text-center tracking-[-0.72px] w-full" style={vw}>
+              Tvoja krv nastavlja put.
+            </p>
+            <p className="[word-break:break-word] font-['DM_Sans_Variable'] font-normal leading-[1.45] opacity-60 relative shrink-0 text-[#483434] text-[16px] text-balance text-center tracking-[-0.09px] w-full">
+              Tvojim davanjem počinje put pomoći. Naš tim zatim obrađuje, testira i priprema krv kako bi stigla do onih kojima je potrebna.
+            </p>
+          </div>
+          <StepsScrollMobile />
+        </div>
+      </div>
+
+      {/* ---------- Tihi heroji ---------- */}
+      <div className="content-stretch flex flex-col gap-[32px] items-start overflow-clip px-[20px] py-[56px] relative shrink-0 w-full" data-node-id="351:1156">
+        <div aria-hidden className="absolute inset-0 pointer-events-none">
+          <div className="absolute bg-white inset-0" />
+          <div className="absolute inset-0 overflow-hidden">
+            <img alt="" className="absolute h-[142.19%] left-0 max-w-none top-[-42.21%] w-full object-cover" src={`${A}imgFrame2131329957.jpg`} />
+          </div>
+        </div>
+        <div className="bg-[#fffbe3] flex flex-col items-start px-[24px] pt-[32px] pb-[36px] relative rounded-[16px] shrink-0 w-full">
+          <div className="flex flex-col gap-[16px] items-start relative shrink-0 w-full">
+            <Pill label="Tihi Heroji" />
+            <p className="[word-break:break-word] font-['Archivo_Variable'] font-light leading-[1.05] relative shrink-0 text-[#483434] text-[36px] tracking-[-0.72px] w-full" style={vw}>
+              Iza svakog davanja su ljudi
+            </p>
+            <p className="[word-break:break-word] font-['DM_Sans_Variable'] font-normal leading-[1.35] opacity-60 relative shrink-0 text-[#483434] text-[18px] tracking-[-0.09px] w-full">
+              Tihi heroji su ljudi poput tebe. Ljudi koji izdvoje vreme da pomognu nekome koga možda nikada neće upoznati. Upoznaj ljude koji daju krv i saznaj kome njihovo davanje pomaže.
+            </p>
+          </div>
+          <div className="mt-[48px] w-full">
+            <HeroSlider mobile />
+          </div>
+          <div className="mt-[44px] flex flex-col w-full">
+            <p className="[word-break:break-word] font-['Archivo_Variable'] font-light leading-[1.2] text-[#483434] text-[28px] tracking-[-0.72px] pb-[14px] border-b border-[#e6e2d6]" style={vw}>
+              Saznaj kome pomažeš
+            </p>
+            <div className="flex flex-col font-['Archivo_Variable'] font-normal text-[#483434] text-[20px] tracking-[-0.5px] pt-[14px]" style={vw}>
+              <p className="leading-[1.15]">Krv koju daješ pomaže ljudima tokom operacija, onkološkog lečenja, nakon povreda i u drugim situacijama u kojima je transfuzija deo lečenja.</p>
+              <p className="leading-[1.15]">Iza svake od tih situacija je osoba kojoj tvoja pomoć mnogo znači.</p>
+            </div>
+          </div>
         </div>
       </div>
 

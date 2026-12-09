@@ -3,7 +3,7 @@ import Popups from './components/Popups'
 import PulseHeart from './components/PulseHeart'
 import HeroPeople, { HERO_PEOPLE_ENABLED } from './components/HeroPeople'
 import HeroSlider from './components/HeroSlider'
-import DaySchedule from './components/DaySchedule'
+import FieldLocations from './components/FieldLocations'
 import CrveniKrst from './components/CrveniKrst'
 import StepsScroll from './components/StepsScroll'
 import { useReveal } from './lib/reveal'
@@ -304,83 +304,7 @@ export default function Home() {
           </div>
         </div>
       </div>
-      <div className="bg-[#e9f4fe] content-stretch flex flex-col gap-[32px] items-center justify-center overflow-clip px-[270px] py-[126px] relative shrink-0 w-full" data-node-id="503:1658">
-        <div className="[word-break:break-word] content-stretch flex flex-col gap-[22px] items-center justify-center px-[24px] py-[44px] relative shrink-0 text-balance text-center w-full" data-node-id="503:1659" data-name="Container">
-          <p className="font-['Archivo_Variable'] font-light leading-[1.2] relative shrink-0 text-[#483434] text-[56px] tracking-[-0.72px] w-full" data-node-id="503:1660" style={{ fontVariationSettings: '"wdth" 100' }}>
-            Pronađi mesto i vreme za davanje krvi
-          </p>
-          <p className="font-['DM_Sans_Variable'] font-normal leading-[1.2] relative shrink-0 text-[#5d6266] text-[30px] tracking-[-0.09px] w-full" data-node-id="503:1661">
-            Krv možeš da daš u Zavodu u Novom Sadu ili na nekoj od terenskih akcija širom Vojvodine. Pronađi lokaciju i vreme koji ti odgovaraju.
-          </p>
-        </div>
-        <div className="content-stretch flex gap-[16px] h-[700px] items-start justify-center relative shrink-0 w-full" data-node-id="503:1662">
-          <div className="content-stretch flex flex-col h-full items-start relative shrink-0 w-[479px]" data-node-id="503:1663">
-            <div className="bg-white content-stretch flex flex-[1_0_0] flex-col gap-[32px] items-center min-h-px overflow-clip px-[64px] py-[56px] relative rounded-[24px] w-full" data-node-id="503:1664">
-              <div className="content-stretch flex flex-[1_0_0] flex-col gap-[32px] items-start min-h-px relative w-full" data-node-id="503:1665">
-                <div className="content-stretch flex flex-col gap-[26px] items-start relative shrink-0 w-full" data-node-id="503:1666">
-                  <div className="flex items-center justify-center relative shrink-0" data-node-id="503:1668">
-                    <div className="-scale-y-100 flex-none rotate-180">
-                      <div className="h-[14px] relative w-[16.333px]" data-name="Vector">
-                        <div className="absolute inset-[-35.71%_-30.61%]">
-                          <PulseHeart variant="small" />
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] [word-break:break-word] font-['Archivo_Variable'] font-extrabold leading-[1.2] min-w-full relative shrink-0 text-[#3b1616] text-[36px] text-balance tracking-[-0.72px] w-[min-content]" data-node-id="503:1669" style={{ fontVariationSettings: '"wdth" 100' }}>
-                    U Zavodu u Novom Sadu
-                  </p>
-                  <div className="[word-break:break-word] content-stretch flex flex-col gap-[2px] items-start leading-[1.5] relative shrink-0 text-[#333] text-[18px] text-balance w-full" data-node-id="503:1670">
-                    <p className="font-['DM_Sans_Variable'] font-semibold relative shrink-0 w-full" data-node-id="503:1671">
-                      Hajduk Veljkova 9a
-                    </p>
-                    <p className="font-['DM_Sans_Variable'] font-normal opacity-60 relative shrink-0 w-full" data-node-id="503:1672">
-                      Radno vreme za davaoce: 09:30 do 14:00
-                    </p>
-                  </div>
-                </div>
-                <div className="bg-[#d32027] content-stretch flex h-[48px] items-center justify-center px-[32px] py-[14px] relative rounded-[86px] shrink-0" data-node-id="503:1673" data-name="Frame">
-                  <p className="[word-break:break-word] font-['DM_Sans_Variable'] font-semibold leading-[normal] relative shrink-0 text-[14px] text-white whitespace-nowrap" data-node-id="503:1674">
-                    Pogledaj lokaciju
-                  </p>
-                </div>
-              </div>
-              <div className="absolute bottom-0 h-[334px] left-[-60px] w-[599px]" data-node-id="528:124" data-name="Fotografija restauracije 1">
-                <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgFotografijaRestauracije1} />
-              </div>
-            </div>
-          </div>
-          <div className="bg-white content-stretch flex flex-col h-full items-start overflow-clip pb-[24px] pt-[64px] px-[64px] relative rounded-[32px] shrink-0 w-[885px]" data-node-id="503:1678">
-            <div className="content-stretch flex flex-col gap-[24px] items-start relative shrink-0 w-full" data-node-id="503:1679">
-              <div className="content-stretch flex gap-[24px] items-end justify-center relative shrink-0 w-full" data-node-id="503:3225">
-                <div className="content-stretch flex flex-[1_0_0] flex-col gap-[24px] items-start min-w-px relative" data-node-id="503:1680">
-                  <div className="flex items-center justify-center relative shrink-0" data-node-id="503:3226">
-                    <div className="-scale-y-100 flex-none rotate-180">
-                      <div className="h-[14px] relative w-[16.333px]" data-name="Vector">
-                        <div className="absolute inset-[-35.71%_-30.61%]">
-                          <PulseHeart variant="small" />
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] [word-break:break-word] font-['Archivo_Variable'] font-extrabold leading-[1.2] min-w-full relative shrink-0 text-[#3b1616] text-[36px] text-balance tracking-[-0.72px] w-[min-content]" data-node-id="503:3227" style={{ fontVariationSettings: '"wdth" 100' }}>
-                    Na terenskoj akciji
-                  </p>
-                  <p className="[word-break:break-word] font-['DM_Sans_Variable'] font-normal leading-[1.5] min-w-full opacity-60 relative shrink-0 text-[#333] text-[18px] text-balance w-[min-content]" data-node-id="503:1684">
-                    Pogledaj gde smo u narednim danima. Izaberi akciju i sačuvaj termin u svom kalendaru.
-                  </p>
-                </div>
-                <div className="bg-[#d32027] content-stretch flex h-[48px] items-start justify-center px-[32px] py-[14px] relative rounded-[86px] shrink-0" data-node-id="503:3222" data-name="Frame">
-                  <p className="[word-break:break-word] font-['DM_Sans_Variable'] font-semibold leading-[normal] relative shrink-0 text-[14px] text-white whitespace-nowrap" data-node-id="503:3223">
-                    Pogledaj sve akcije
-                  </p>
-                </div>
-              </div>
-              <DaySchedule />
-                          </div>
-          </div>
-        </div>
-      </div>
+      <FieldLocations />
       <div className="bg-white content-stretch flex flex-col gap-[32px] items-center overflow-clip px-[40px] py-[200px] relative shrink-0 w-full" data-node-id="503:204">
         <div className="[word-break:break-word] content-stretch flex flex-col gap-[24px] items-center justify-center px-[64px] py-[44px] relative shrink-0 text-[#483434] text-center w-[878px]" data-node-id="503:205" data-name="Container">
           <p className="font-['Archivo_Variable'] font-light leading-[55.2px] relative shrink-0 text-[48px] tracking-[-0.72px] whitespace-nowrap" data-node-id="503:206" style={{ fontVariationSettings: '"wdth" 100' }}>

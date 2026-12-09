@@ -2,7 +2,7 @@ import ReserveChart from './components/ReserveChart'
 import PulseHeart from './components/PulseHeart'
 import HeroPeople, { HERO_PEOPLE_ENABLED } from './components/HeroPeople'
 import HeroSlider from './components/HeroSlider'
-import DaySchedule from './components/DaySchedule'
+import FieldLocations from './components/FieldLocations'
 import Popups from './components/Popups'
 import CrveniKrst from './components/CrveniKrst'
 import { StepsScrollMobile } from './components/StepsScroll'
@@ -209,68 +209,8 @@ export default function HomeMobile() {
         </div>
       </div>
 
-      {/* ---------- Locations (desktop 503:1658, stacked) ---------- */}
-      <div className="bg-[#e9f4fe] content-stretch flex flex-col gap-[20px] items-center overflow-clip px-[20px] py-[56px] relative shrink-0 w-full" data-node-id="351:1020">
-        <div className="[word-break:break-word] content-stretch flex flex-col gap-[20px] items-center p-[20px] relative shrink-0 text-balance text-center w-full">
-          <p className="font-['Archivo_Variable'] font-light leading-[1.2] relative shrink-0 text-[#483434] text-[32px] tracking-[-0.72px] w-full" style={vw}>
-            Pronađi mesto i vreme za davanje krvi
-          </p>
-          <p className="font-['DM_Sans_Variable'] font-normal leading-[1.2] relative shrink-0 text-[#5d6266] text-[24px] tracking-[-0.09px] w-full">
-            Krv možeš da daš u Zavodu u Novom Sadu ili na nekoj od terenskih akcija širom Vojvodine. Pronađi lokaciju i vreme koji ti odgovaraju.
-          </p>
-        </div>
-
-        {/* U Zavodu u Novom Sadu */}
-        <div className="bg-white content-stretch flex flex-col items-start overflow-clip relative rounded-[18px] shrink-0 w-full">
-          <div className="content-stretch flex flex-col gap-[24px] items-start px-[32px] pt-[40px] pb-[28px] relative w-full">
-            <div className="content-stretch flex flex-col gap-[18px] items-start relative shrink-0 w-full">
-              <div className="-scale-y-100 flex-none rotate-180 shrink-0">
-                <div className="h-[14px] relative w-[16.333px]">
-                  <div className="absolute inset-[-35.71%_-30.61%]">
-                    <PulseHeart variant="small" />
-                  </div>
-                </div>
-              </div>
-              <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] [word-break:break-word] font-['Archivo_Variable'] font-extrabold leading-[1.2] relative shrink-0 text-[#3b1616] text-[28px] text-balance tracking-[-0.72px] w-full" style={vw}>
-                U Zavodu u Novom Sadu
-              </p>
-              <div className="[word-break:break-word] content-stretch flex flex-col gap-[2px] items-start leading-[1.5] relative shrink-0 text-[#333] text-[16px] text-balance w-full">
-                <p className="font-['DM_Sans_Variable'] font-semibold relative shrink-0 w-full">Hajduk Veljkova 9a</p>
-                <p className="font-['DM_Sans_Variable'] font-normal opacity-60 relative shrink-0 w-full">Radno vreme za davaoce: 09:30 do 14:00</p>
-              </div>
-            </div>
-            <div className="bg-[#d32027] content-stretch flex h-[48px] items-center justify-center px-[32px] py-[14px] relative rounded-[86px] shrink-0">
-              <p className="font-['DM_Sans_Variable'] font-semibold leading-[normal] relative shrink-0 text-[14px] text-white whitespace-nowrap">Pogledaj lokaciju</p>
-            </div>
-          </div>
-          <div className="relative shrink-0 w-full aspect-[599/334]">
-            <img alt="Zavod za transfuziju krvi Vojvodine, Novi Sad" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={`${A}imgFotografijaRestauracije1.png`} />
-          </div>
-        </div>
-
-        {/* Na terenskoj akciji */}
-        <div className="bg-white content-stretch flex flex-col gap-[24px] items-start overflow-clip px-[20px] pt-[40px] pb-[16px] relative rounded-[24px] shrink-0 w-full">
-          <div className="content-stretch flex flex-col gap-[18px] items-start px-[12px] relative shrink-0 w-full">
-            <div className="-scale-y-100 flex-none rotate-180 shrink-0">
-                <div className="h-[14px] relative w-[16.333px]">
-                  <div className="absolute inset-[-35.71%_-30.61%]">
-                    <PulseHeart variant="small" />
-                  </div>
-                </div>
-              </div>
-            <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Archivo_Variable'] font-extrabold leading-[1.2] relative shrink-0 text-[#3b1616] text-[28px] tracking-[-0.72px] w-full" style={vw}>
-              Na terenskoj akciji
-            </p>
-            <p className="[word-break:break-word] font-['DM_Sans_Variable'] font-normal leading-[1.5] opacity-60 relative shrink-0 text-[#333] text-[16px] text-balance w-full">
-              Pogledaj gde smo u narednim danima. Izaberi akciju i sačuvaj termin u svom kalendaru.
-            </p>
-            <div className="bg-[#d32027] content-stretch flex h-[48px] items-center justify-center px-[32px] py-[14px] relative rounded-[86px] shrink-0">
-              <p className="font-['DM_Sans_Variable'] font-semibold leading-[normal] relative shrink-0 text-[14px] text-white whitespace-nowrap">Pogledaj sve akcije</p>
-            </div>
-          </div>
-          <DaySchedule mobile />
-        </div>
-      </div>
+      {/* ---------- Locations (desktop 760:3085, stacked) ---------- */}
+      <FieldLocations mobile />
 
       {/* ---------- First time ---------- */}
       <div className="bg-white content-stretch flex flex-col gap-[32px] items-center overflow-clip px-[20px] py-[56px] relative shrink-0 w-full" data-node-id="351:1090">

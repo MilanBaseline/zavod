@@ -329,7 +329,7 @@ export default function Home() {
                 </div>
                 <div className="flex items-center gap-[14px] relative shrink-0">
                   <p className="font-['DM_Sans_Variable'] font-normal leading-[normal] relative shrink-0 text-[18px] text-white">Saznaj više</p>
-                  <span aria-hidden className="inline-flex items-center justify-center size-[20px] rounded-full bg-white"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1 5h7.5M5.5 2 8.5 5l-3 3" stroke="#111" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg></span>
+                  <span data-rv aria-hidden className="inline-flex items-center justify-center size-[20px] rounded-full bg-white"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1 5h7.5M5.5 2 8.5 5l-3 3" stroke="#111" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg></span>
                 </div>
               </div>
             ))}

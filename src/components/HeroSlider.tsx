@@ -57,7 +57,7 @@ export function ArrowLink({ label, mobile = false }: { label: string; mobile?: b
   return (
     <div className="flex items-center gap-[18px] cursor-pointer w-fit">
       <p data-reveal-auto className={`font-['DM_Sans_Variable'] font-normal leading-[normal] text-[#483434] whitespace-nowrap ${mobile ? 'text-[16px]' : 'text-[18px]'}`}>{label}</p>
-      <span aria-hidden className="inline-flex items-center justify-center size-[20px] rounded-full bg-[#483434] shrink-0">
+      <span data-rv aria-hidden className="inline-flex items-center justify-center size-[20px] rounded-full bg-[#483434] shrink-0">
         <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1 5h7.5M5.5 2 8.5 5l-3 3" stroke="#fff" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
       </span>
     </div>
@@ -113,26 +113,36 @@ export default function HeroSlider({ mobile = false }: { mobile?: boolean }) {
     imgRefs.current.forEach((el, i) => {
       if (el) el.style.visibility = i === 0 ? 'visible' : 'hidden'
     })
+    // start once the section is in view AND the text has been split into lines,
+    // so the first hero reveals with the same line animation as the rest of the page
+    let inView = false
+    const start = () => {
+      if (startedRef.current || !inView || !document.getElementById('root')?.classList.contains('reveal-ready')) return
+      startedRef.current = true
+      // one frame later, so the split lines start from their hidden position
+      requestAnimationFrame(() => {
+        show(0, false)
+        schedule()
+      })
+    }
     const io = new IntersectionObserver(
       ([e]) => {
-        if (e.isIntersecting) {
-          startedRef.current = true
-          show(0, false)
-          schedule()
-          io.disconnect()
-        }
+        inView = e.isIntersecting
+        start()
       },
       { rootMargin: '0px 0px -8% 0px' },
     )
     io.observe(rootRef.current!)
+    window.addEventListener('reveal:split', start)
     return () => {
       io.disconnect()
+      window.removeEventListener('reveal:split', start)
       window.clearTimeout(timerRef.current)
     }
   }, [])
 
   const dots = (
-    <div className="flex items-center gap-[8px] shrink-0" role="tablist" aria-label="Tihi heroji">
+    <div data-rv className="flex items-center gap-[8px] shrink-0" role="tablist" aria-label="Tihi heroji">
       {HEROES.map((h, i) => (
         <button
           key={i}
@@ -150,7 +160,7 @@ export default function HeroSlider({ mobile = false }: { mobile?: boolean }) {
   )
 
   const photos = (cls: string) => (
-    <div className={`relative overflow-hidden shrink-0 ${cls}`}>
+    <div data-rv className={`relative overflow-hidden shrink-0 ${cls}`}>
       {HEROES.map((h, i) => (
         <div key={i} ref={(el) => (imgRefs.current[i] = el)} aria-hidden className="absolute inset-0 overflow-hidden pointer-events-none">
           <img alt="" className="absolute inset-0 size-full max-w-none object-cover" style={{ objectPosition: h.pos }} src={h.image} />

@@ -91,6 +91,7 @@ export function useReveal() {
     let resizeObs: ResizeObserver | undefined
     let timer: number | undefined
     let cancelled = false
+    let rvCleanup: (() => void) | undefined
 
     document.fonts.ready.then(() => {
       if (cancelled) return
@@ -143,7 +144,25 @@ export function useReveal() {
         },
         { rootMargin: '0px 0px -8% 0px' },
       )
+      // [data-rv]: React-updated, non-paragraph parts (counts, lists, icons, buttons, photos)
+      // rise in with the text. A data attribute, not a class, so React re-renders keep it.
+      const rvObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              ;(e.target as HTMLElement).dataset.rvOn = '1'
+              rvObserver.unobserve(e.target)
+            }
+          })
+        },
+        { rootMargin: '0px 0px -8% 0px' },
+      )
+      rvCleanup = () => rvObserver.disconnect()
       timer = window.setTimeout(() => {
+        root.querySelectorAll<HTMLElement>('[data-rv]').forEach((el) => {
+          if (el.closest('[data-reveal-now]')) el.dataset.rvOn = '1'
+          else rvObserver.observe(el)
+        })
         auto.forEach((p) => {
           // [data-reveal-now]: first-screen text (the hero) reveals on load, wherever it sits on screen
           if (p.closest('[data-reveal-now]')) p.classList.add('is-revealed')
@@ -157,6 +176,7 @@ export function useReveal() {
       window.clearTimeout(timer)
       observer?.disconnect()
       resizeObs?.disconnect()
+      rvCleanup?.()
     }
   }, [])
 }

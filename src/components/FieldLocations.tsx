@@ -16,7 +16,7 @@ const vw = { fontVariationSettings: '"wdth" 100' } as const
 
 function PinIcon() {
   return (
-    <svg width="20" height="22" viewBox="0 0 20 22" fill="none" aria-hidden className="shrink-0">
+    <svg data-rv width="20" height="22" viewBox="0 0 20 22" fill="none" aria-hidden className="shrink-0">
       <path d="M18 9.18C18 15.55 10 21 10 21S2 15.55 2 9.18a8 8 0 1 1 16 0Z" stroke="#d32027" strokeWidth="2" strokeLinejoin="round" />
       <circle cx="10" cy="9" r="2.6" stroke="#d32027" strokeWidth="2" />
     </svg>
@@ -25,7 +25,7 @@ function PinIcon() {
 
 function ClockIcon() {
   return (
-    <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden className="shrink-0">
+    <svg data-rv width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden className="shrink-0">
       <circle cx="11" cy="11" r="9.5" stroke="#d32027" strokeWidth="2" />
       <path d="M11 6v5.5h4" stroke="#d32027" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
@@ -44,7 +44,7 @@ function SearchIcon() {
 /** red dot with a pulsing halo (field actions) */
 function PulseDot() {
   return (
-    <span aria-hidden className="relative block size-[31px] shrink-0">
+    <span data-rv aria-hidden className="relative block size-[31px] shrink-0">
       <span className="fl-dot-halo absolute inset-0 rounded-full bg-[#d32027]/20" />
       <span className="absolute inset-[5px] rounded-full bg-[#d32027]" />
     </span>
@@ -53,7 +53,7 @@ function PulseDot() {
 
 function Heart({ mobile }: { mobile: boolean }) {
   return (
-    <div className={`relative shrink-0 ${mobile ? 'h-[25px] w-[29px]' : 'h-[23px] w-[27px]'}`}>
+    <div data-rv className={`relative shrink-0 ${mobile ? 'h-[25px] w-[29px]' : 'h-[23px] w-[27px]'}`}>
       <div className="absolute inset-[-35.71%_-30.61%]">
         <PulseHeart variant="small" />
       </div>
@@ -127,14 +127,14 @@ function FieldCard({ mobile, query, setQuery }: { mobile: boolean; query: string
           <p className={`font-['Archivo_Variable'] font-normal leading-[1.2] tracking-[-0.72px] ${mobile ? 'text-[22px]' : 'text-[32px]'}`} style={vw}>
             Na terenskoj akciji
           </p>
-          <span className={`font-['Archivo_Variable'] font-light leading-[1.2] ${mobile ? 'text-[18px]' : 'text-[28px]'}`} style={vw}>
+          <span data-rv className={`font-['Archivo_Variable'] font-light leading-[1.2] ${mobile ? 'text-[18px]' : 'text-[28px]'}`} style={vw}>
             ({results.length})
           </span>
         </div>
         <PulseDot />
       </div>
 
-      <label className={`flex items-center gap-[16px] bg-[#fafafa] border border-[#ececec] rounded-[14px] h-[48px] px-[16px] focus-within:border-[#d32027]/40 transition-colors ${mobile ? 'mx-[32px] mt-[16px]' : 'mx-[32px] mt-[32px]'}`}>
+      <label data-rv className={`flex items-center gap-[16px] bg-[#fafafa] border border-[#ececec] rounded-[14px] h-[48px] px-[16px] focus-within:border-[#d32027]/40 transition-colors ${mobile ? 'mx-[32px] mt-[16px]' : 'mx-[32px] mt-[32px]'}`}>
         <SearchIcon />
         <input
           type="search"
@@ -149,17 +149,18 @@ function FieldCard({ mobile, query, setQuery }: { mobile: boolean; query: string
       <div className={`relative ${mobile ? 'mt-[6px] ml-[32px] mr-[12px]' : 'mt-[10px] ml-[32px] mr-[8px]'}`} data-no-split>
         <div
           ref={listRef}
+          data-rv="rows"
           onScroll={check}
           className={`fl-list overflow-y-auto overscroll-contain ${mobile ? 'pr-[20px]' : 'pr-[24px]'}`}
           style={{ height: rowH * 4 }}
         >
           {results.length === 0 && (
-            <div className="flex items-center font-['DM_Sans_Variable'] text-[16px] text-[#8a8a8a]" style={{ height: rowH }}>
+            <div className="rv-row flex items-center font-['DM_Sans_Variable'] text-[16px] text-[#8a8a8a]" style={{ height: rowH }}>
               Nema akcija za „{query.trim()}“.
             </div>
           )}
-          {results.map((e) => (
-            <div key={e.city} className="flex items-center border-b border-[#ececec] last:border-b-0 font-['DM_Sans_Variable']" style={{ height: rowH }}>
+          {results.map((e, i) => (
+            <div key={e.city} className="rv-row flex items-center border-b border-[#ececec] last:border-b-0 font-['DM_Sans_Variable']" style={{ height: rowH, ['--i' as string]: Math.min(i, 5) }}>
               <div className="flex flex-col items-center w-[32px] shrink-0 text-[#111]">
                 <span className={`leading-none font-normal ${mobile ? 'text-[22px]' : 'text-[25px]'}`}>{e.date.getDate()}</span>
                 <span className="leading-none text-[12px] mt-[5px] tracking-[0.3px]">{MONTHS[e.date.getMonth()]}</span>
@@ -202,6 +203,7 @@ function ActiveCard({ mobile, onLoadAll }: { mobile: boolean; onLoadAll: () => v
       </div>
       <button
         type="button"
+        data-rv
         onClick={onLoadAll}
         className="bg-[#d32027] hover:bg-[#bb1b21] transition-colors rounded-full h-[48px] px-[32px] text-white font-semibold text-[18px] whitespace-nowrap shrink-0 cursor-pointer"
       >
@@ -214,6 +216,7 @@ function ActiveCard({ mobile, onLoadAll }: { mobile: boolean; onLoadAll: () => v
 function MapVideo({ className, style }: { className: string; style?: React.CSSProperties }) {
   return (
     <video
+      data-rv
       className={`fl-map pointer-events-none max-w-none ${className}`}
       style={style}
       src="./assets/map.mp4"

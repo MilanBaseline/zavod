@@ -60,15 +60,12 @@ const FAQ: [string, string][] = [
 ]
 
 const FOOTER: [string, string[]][] = [
-  ['Davanje krvi', ['Prvo davanje', 'Tok davanja', 'Priprema za davanje', 'Šta poneti', 'Posle davanja', 'Prava davalaca']],
-  ['Ko može dati krv', ['Uslovi za davanje', 'Privremena odlaganja', 'Lekovi i davanje krvi', 'Žene i davanje krvi', 'Vakcine i putovanja', 'Zdravstvena pitanja']],
-  ['Zašto dati krv', ['Zašto je krv potrebna', 'Kome pomažete', 'Od davaoca do pacijenta', 'Krvne komponente']],
-  ['Uključite se', ['Organizujte akciju', 'Kompanije i ustanove', 'Škole i fakulteti', 'Edukacije', 'Lokalni Crveni krst', 'Volontiranje i promocija']],
-  ['O krvi i zdravlju', ['Osnove o krvi', 'Krvne grupe i Rh', 'Testiranje i obrada krvi', 'Mitovi i činjenice', 'Česta pitanja', 'Edukativni materijali']],
-  ['Vesti i kontakt', ['Vesti', 'Kampanje', 'Priče ljudi', 'Priče davalaca', 'Crveni krst', 'Kontakt']],
+  ['Dobrovoljno davanje krvi', ['Prvi put dajem krv', 'Da li mogu da dam krv?', 'Zašto je davanje važno', 'Organizuj akciju', 'Gde mogu da dam krv?']],
+  ['Korisne informacije', ['Prava pacijenata', 'Najčešća pitanja', 'Edukativni centar', 'Pretraga sajta']],
+  ['Zavod za transfuziju krvi Vojvodine', ['O Zavodu', 'Kontakt', 'Zvanični sajt Zavoda']],
+  ['Crveni krst Vojvodine', ['O Crvenom krstu', 'Crveni krst u tvojoj opštini', 'Zvanični sajt Crvenog krsta Vojvodine']],
 ]
 
-// Same photos, crops and colours as the desktop cards (503:210, 503:215, 503:224)
 // "Pre nego što dođeš..." cards (same as desktop)
 const CARDS = [
   {

@@ -109,6 +109,13 @@ const FIRST_CARDS = [
 ]
 const FIRST_CARD_SHADE = 'linear-gradient(180deg, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, 0.55) 70%, rgba(0, 0, 0, 0.92) 100%)'
 
+const FOOTER_COLUMNS: [string, string[]][] = [
+  ['Dobrovoljno davanje krvi', ['Prvi put dajem krv', 'Da li mogu da dam krv?', 'Zašto je davanje važno', 'Organizuj akciju', 'Gde mogu da dam krv?']],
+  ['Korisne informacije', ['Prava pacijenata', 'Najčešća pitanja', 'Edukativni centar', 'Pretraga sajta']],
+  ['Zavod za transfuziju krvi Vojvodine', ['O Zavodu', 'Kontakt', 'Zvanični sajt Zavoda']],
+  ['Crveni krst Vojvodine', ['O Crvenom krstu', 'Crveni krst u tvojoj opštini', 'Zvanični sajt Crvenog krsta Vojvodine']],
+]
+
 export default function Home() {
   useReveal()
   useOrbitIn('503:304')
@@ -765,154 +772,20 @@ export default function Home() {
           </div>
           <div className="content-stretch flex flex-col gap-[32px] items-start pt-[64px] relative shrink-0 w-[1600px] shadow-[inset_0_1px_0_rgba(0,0,0,0.08)]" data-node-id="503:432">
             <div className="[word-break:break-word] content-stretch flex min-h-[340px] pb-[48px] items-start justify-between relative shrink-0 text-[#0a142f] text-[16px] w-full" data-node-id="503:433" data-name="Frame">
-              <div className="content-stretch flex gap-[24px] items-start relative shrink-0 w-[700px]" data-node-id="503:434" data-name="Navigation">
-                <div className="content-stretch flex flex-col gap-[15px] items-start relative shrink-0 w-[224px]" data-node-id="503:435" data-name="O davanju krvi">
-                  <p className="font-['DM_Sans_Variable'] font-bold leading-[28px] relative shrink-0 w-full" data-node-id="503:436">
-                    Davanje krvi
-                  </p>
-                  <div className="content-stretch flex flex-col font-['DM_Sans_Variable'] font-normal gap-[10px] items-start leading-[normal] relative shrink-0 w-full" data-node-id="503:437">
-                    <p className="opacity-50 relative shrink-0 w-full" data-node-id="503:438">
-                      Prvo davanje
-                    </p>
-                    <p className="opacity-50 relative shrink-0 w-full" data-node-id="503:439">
-                      Tok davanja
-                    </p>
-                    <p className="opacity-50 relative shrink-0 w-full" data-node-id="503:440">
-                      Priprema za davanje
-                    </p>
-                    <p className="opacity-50 relative shrink-0 w-full" data-node-id="503:441">
-                      Šta poneti
-                    </p>
-                    <p className="opacity-50 relative shrink-0 w-full" data-node-id="503:442">
-                      Posle davanja
-                    </p>
-                    <p className="opacity-50 relative shrink-0 w-full" data-node-id="503:443">
-                      Prava davalaca
-                    </p>
-                  </div>
+              {[FOOTER_COLUMNS.slice(0, 2), FOOTER_COLUMNS.slice(2)].map((group, gi) => (
+                <div key={gi} className={`content-stretch flex gap-[24px] items-start relative shrink-0 w-[700px] ${gi ? 'justify-end text-right' : ''}`} data-name="Navigation">
+                  {group.map(([h, items]) => (
+                    <div key={h} className="content-stretch flex flex-col gap-[15px] items-start relative shrink-0 min-w-[204px]">
+                      <p className="font-['DM_Sans_Variable'] font-bold leading-[28px] relative shrink-0 w-full whitespace-nowrap">{h}</p>
+                      <div className="content-stretch flex flex-col font-['DM_Sans_Variable'] font-normal gap-[10px] items-start leading-[normal] relative shrink-0 w-full">
+                        {items.map((t) => (
+                          <p key={t} className="opacity-50 relative shrink-0 w-full whitespace-nowrap">{t}</p>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
                 </div>
-                <div className="content-stretch flex flex-col gap-[15px] items-start relative shrink-0 w-[204px]" data-node-id="503:444" data-name="Ko može da da krv">
-                  <p className="font-['DM_Sans_Variable'] font-bold leading-[28px] relative shrink-0 w-full" data-node-id="503:445">
-                    Ko može dati krv
-                  </p>
-                  <div className="content-stretch flex flex-col font-['DM_Sans_Variable'] font-normal gap-[10px] items-start leading-[normal] relative shrink-0 w-full" data-node-id="503:446">
-                    <p className="opacity-50 relative shrink-0 w-full" data-node-id="503:447">
-                      Uslovi za davanje
-                    </p>
-                    <p className="opacity-50 relative shrink-0 w-full" data-node-id="503:448">
-                      Privremena odlaganja
-                    </p>
-                    <p className="opacity-50 relative shrink-0 w-full" data-node-id="503:449">
-                      Lekovi i davanje krvi
-                    </p>
-                    <p className="opacity-50 relative shrink-0 w-full" data-node-id="503:450">
-                      Žene i davanje krvi
-                    </p>
-                    <p className="opacity-50 relative shrink-0 w-full" data-node-id="503:451">
-                      Vakcine i putovanja
-                    </p>
-                    <p className="opacity-50 relative shrink-0 w-full" data-node-id="503:452">
-                      Zdravstvena pitanja
-                    </p>
-                  </div>
-                </div>
-                <div className="content-stretch flex flex-col gap-[15px] items-start relative shrink-0 w-[224px]" data-node-id="503:453" data-name="Zašto je važno">
-                  <p className="font-['DM_Sans_Variable'] font-bold leading-[28px] relative shrink-0 w-full" data-node-id="503:454">
-                    Zašto dati krv
-                  </p>
-                  <div className="content-stretch flex flex-col font-['DM_Sans_Variable'] font-normal gap-[10px] items-start leading-[normal] relative shrink-0 w-full" data-node-id="503:455">
-                    <p className="opacity-50 relative shrink-0 w-full" data-node-id="503:456">
-                      Zašto je krv potrebna
-                    </p>
-                    <p className="opacity-50 relative shrink-0 w-full" data-node-id="503:457">
-                      Kome pomažete
-                    </p>
-                    <p className="opacity-50 relative shrink-0 w-full" data-node-id="503:458">
-                      Od davaoca do pacijenta
-                    </p>
-                    <p className="opacity-50 relative shrink-0 w-full" data-node-id="503:459">
-                      Krvne komponente
-                    </p>
-                  </div>
-                </div>
-              </div>
-              <div className="content-stretch flex gap-[24px] items-start relative shrink-0 text-right w-[700px]" data-node-id="503:460" data-name="Navigation">
-                <div className="content-stretch flex flex-col gap-[15px] items-start relative shrink-0 w-[224px]" data-node-id="503:461" data-name="Uključiti se">
-                  <p className="font-['DM_Sans_Variable'] font-bold leading-[28px] relative shrink-0 w-full" data-node-id="503:462">
-                    Uključite se
-                  </p>
-                  <div className="content-stretch flex flex-col font-['DM_Sans_Variable'] font-normal gap-[10px] items-start leading-[normal] relative shrink-0 w-full" data-node-id="503:463">
-                    <p className="opacity-50 relative shrink-0 w-full" data-node-id="503:464">
-                      Organizujte akciju
-                    </p>
-                    <p className="opacity-50 relative shrink-0 w-full" data-node-id="503:465">
-                      Kompanije i ustanove
-                    </p>
-                    <p className="opacity-50 relative shrink-0 w-full" data-node-id="503:466">
-                      Škole i fakulteti
-                    </p>
-                    <p className="opacity-50 relative shrink-0 w-full" data-node-id="503:467">
-                      Edukacije
-                    </p>
-                    <p className="opacity-50 relative shrink-0 w-full" data-node-id="503:468">
-                      Lokalni Crveni krst
-                    </p>
-                    <p className="opacity-50 relative shrink-0 w-full" data-node-id="503:469">
-                      Volontiranje i promocija
-                    </p>
-                  </div>
-                </div>
-                <div className="content-stretch flex flex-col gap-[15px] items-start relative shrink-0 w-[204px]" data-node-id="503:470" data-name="Edukativni centar">
-                  <p className="font-['DM_Sans_Variable'] font-bold leading-[28px] relative shrink-0 w-full" data-node-id="503:471">
-                    O krvi i zdravlju
-                  </p>
-                  <div className="content-stretch flex flex-col font-['DM_Sans_Variable'] font-normal gap-[10px] items-start leading-[normal] relative shrink-0 w-full" data-node-id="503:472">
-                    <p className="opacity-50 relative shrink-0 w-full" data-node-id="503:473">
-                      Osnove o krvi
-                    </p>
-                    <p className="opacity-50 relative shrink-0 w-full" data-node-id="503:474">
-                      Krvne grupe i Rh
-                    </p>
-                    <p className="opacity-50 relative shrink-0 w-full" data-node-id="503:475">
-                      Testiranje i obrada krvi
-                    </p>
-                    <p className="opacity-50 relative shrink-0 w-full" data-node-id="503:476">
-                      Mitovi i činjenice
-                    </p>
-                    <p className="opacity-50 relative shrink-0 w-full" data-node-id="503:477">
-                      Česta pitanja
-                    </p>
-                    <p className="opacity-50 relative shrink-0 w-full" data-node-id="503:478">
-                      Edukativni materijali
-                    </p>
-                  </div>
-                </div>
-                <div className="content-stretch flex flex-col gap-[15px] items-start relative shrink-0 w-[224px]" data-node-id="503:479" data-name="Vesti i zajednica">
-                  <p className="font-['DM_Sans_Variable'] font-bold leading-[28px] relative shrink-0 w-full" data-node-id="503:480">
-                    Vesti i kontakt
-                  </p>
-                  <div className="content-stretch flex flex-col font-['DM_Sans_Variable'] font-normal gap-[10px] items-start leading-[normal] relative shrink-0 w-full" data-node-id="503:481">
-                    <p className="opacity-50 relative shrink-0 w-full" data-node-id="503:482">
-                      Vesti
-                    </p>
-                    <p className="opacity-50 relative shrink-0 w-full" data-node-id="503:483">
-                      Kampanje
-                    </p>
-                    <p className="opacity-50 relative shrink-0 w-full" data-node-id="503:484">
-                      Priče ljudi
-                    </p>
-                    <p className="opacity-50 relative shrink-0 w-full" data-node-id="503:485">
-                      Priče davalaca
-                    </p>
-                    <p className="opacity-50 relative shrink-0 w-full" data-node-id="503:486">
-                      Crveni krst
-                    </p>
-                    <p className="opacity-50 relative shrink-0 w-full" data-node-id="503:487">
-                      Kontakt
-                    </p>
-                  </div>
-                </div>
-              </div>
+              ))}
             </div>
             <div className="content-stretch flex items-center justify-between relative shrink-0 w-full" data-node-id="503:488">
               <div className="[word-break:break-word] content-stretch flex font-['DM_Sans_Variable'] font-normal gap-[36px] items-start leading-[28px] relative shrink-0 text-[#0a142f] text-[14px] whitespace-nowrap" data-node-id="503:489" data-name="Terms Privacy Cookies">

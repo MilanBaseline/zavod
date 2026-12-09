@@ -69,38 +69,27 @@ const FOOTER: [string, string[]][] = [
 ]
 
 // Same photos, crops and colours as the desktop cards (503:210, 503:215, 503:224)
+// "Pre nego što dođeš..." cards (same as desktop)
 const CARDS = [
   {
     num: '01',
-    title: 'Mogu li da dam krv?',
-    text: 'Pogledaj osnovne uslove i pronađi odgovore na nedoumice o davanju krvi.',
-    img: <img alt="" className="absolute max-w-none" src={`${A}imgFrame5.jpg`} style={{ height: '100.02%', left: '-14.35%', top: '-0.06%', width: '147.38%' }} />,
-    gradient: 'linear-gradient(180deg, rgba(255, 255, 255, 0) 64.968%, rgba(255, 255, 255, 0.6) 100%), linear-gradient(180deg, rgba(255, 255, 255, 0) 53.424%, rgba(255, 255, 255, 0.6) 100%)',
-    numColor: 'text-black',
-    titleColor: 'text-[#2d2d2d]',
-    textColor: 'text-[#7b7b7b]',
+    title: 'Prvi put dajem krv',
+    text: 'Saznaj kako da se pripremiš, šta da poneseš i koliko vremena da izdvojiš. Vodimo te kroz prvo davanje, od prijave do odmora.',
+    img: <img alt="" className="absolute inset-0 max-w-none object-cover size-full" style={{ objectPosition: '30% 40%' }} src={`${A}imgFrame5.jpg`} />,
   },
   {
     num: '02',
-    title: 'Kako da se pripremim?',
-    text: 'Saznaj šta treba da uradiš pre dolaska i šta da poneseš.',
-    img: <img alt="" className="absolute max-w-none" src={`${A}imgFrame10.jpg`} style={{ height: '147.83%', left: '-93.88%', top: '-44.25%', width: '269.65%' }} />,
-    gradient: 'none',
-    numColor: 'text-[#101010]',
-    titleColor: 'text-[#303030]',
-    textColor: 'text-[#9d9d9d]',
+    title: 'Da li mogu da dam krv?',
+    text: 'Uzimaš lekove ili se oporavljaš od prehlade? Pogledaj osnovne uslove za davanje krvi i saznaj kada je potrebno da sačekaš.',
+    img: <img alt="" className="absolute inset-0 max-w-none object-cover size-full" style={{ objectPosition: '50% 30%' }} src={`${A}imgFrame11.jpg`} />,
   },
-  {
-    num: '03',
-    title: 'Kako izgleda davanje?',
-    text: 'Upoznaj svaki korak, od dolaska i pregleda do odmora nakon davanja.',
-    img: <img alt="" className="absolute max-w-none" src={`${A}imgFrame11.jpg`} style={{ height: '103.52%', left: '-27.79%', top: '-3.57%', width: '155.54%' }} />,
-    gradient: 'linear-gradient(180deg, rgba(0, 0, 0, 0) 64.968%, rgba(0, 0, 0, 0.6) 100%), linear-gradient(180deg, rgba(0, 0, 0, 0) 53.424%, rgba(0, 0, 0, 0.6) 100%)',
-    numColor: 'text-[#e2e2e2]',
-    titleColor: 'text-white',
-    textColor: 'text-[#d8d8d8]',
-  },
-]
+].map((c) => ({
+  ...c,
+  gradient: 'linear-gradient(180deg, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, 0.55) 70%, rgba(0, 0, 0, 0.92) 100%)',
+  numColor: 'text-[#e2e2e2]',
+  titleColor: 'text-white',
+  textColor: 'text-[#e6e6e6]',
+}))
 
 export default function HomeMobile() {
   useReveal()
@@ -179,24 +168,24 @@ export default function HomeMobile() {
             <div className="relative shrink-0 size-[32px]">
               <img alt="" className="absolute block inset-0 max-w-none size-full" src={`${A}imgGroup45.svg`} />
             </div>
-            <p className="[word-break:break-word] font-['Archivo_Variable'] font-light leading-[1.2] relative shrink-0 text-[#483434] text-[28px] tracking-[-0.72px] w-full" style={vw}>
-              Davaoci svih krvnih grupa svakog dana pomažu da krv bude dostupna onima kojima je potrebna.
+            <p className="[word-break:break-word] font-['Archivo_Variable'] font-light leading-[1.2] relative shrink-0 text-[#483434] text-[32px] tracking-[-0.72px] w-full" style={vw}>
+              Trenutne rezerve krvi
             </p>
-            <p className="[word-break:break-word] font-['DM_Sans_Variable'] font-normal leading-[1.45] opacity-60 relative shrink-0 text-[#483434] text-[20px] text-balance tracking-[-0.72px] w-full">
-              Pogledaj trenutno stanje rezervi i pridruži im se
+            <p className="[word-break:break-word] font-['DM_Sans_Variable'] font-normal leading-[1.3] relative shrink-0 text-[#5d6266] text-[20px] tracking-[-0.09px] w-full">
+              Davaoci svih krvnih grupa svakog dana pomažu da krv bude dostupna onima kojima je potrebna. I kada su rezerve tvoje grupe dovoljne, tvoj dolazak pomaže da tako i ostane.
             </p>
-            <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['DM_Sans_Variable'] font-normal leading-[1.45] opacity-60 relative shrink-0 text-[#919191] text-[14px] w-full">
-              Poslednje ažuriranje: 9 Septembar
-            </p>
+            <div className="bg-[#d32027] content-stretch flex items-start px-[28px] py-[14px] relative rounded-[86px] shrink-0">
+              <p className="font-['DM_Sans_Variable'] font-semibold leading-[normal] relative shrink-0 text-[14px] text-white whitespace-nowrap">Gde mogu da dam krv?</p>
+            </div>
           </div>
           <div className="grid-cols-[max-content] grid-rows-[max-content] inline-grid leading-[0] place-items-start relative shrink-0">
             <div className="col-1 h-[333.345px] ml-[18.58px] mt-[16.66px] relative row-1 w-[295.408px]">
               <div className="absolute left-0 size-[295.408px] top-0">
                 <ReserveChart />
               </div>
-              <div className="-translate-x-1/2 -translate-y-1/2 absolute content-stretch flex flex-col gap-[3.693px] items-center leading-[normal] left-[calc(50%-0.04px)] text-center top-[calc(50%-18.79px)] w-[88.622px]">
-                <span className="font-['Inter_Variable'] font-medium text-[#737373] text-[8.124px] w-full">NIVO</span>
-                <span className="font-['Inter_Variable'] font-semibold text-[#434343] text-[8.862px] w-full">REZERVI</span>
+              <div className="-translate-x-1/2 -translate-y-1/2 absolute content-stretch flex flex-col gap-[2.7px] items-center leading-[normal] left-[calc(50%-0.04px)] text-center top-[calc(50%-18.79px)] w-[104px]">
+                <span className="font-['Inter_Variable'] font-semibold text-[#434343] text-[8.862px] w-full whitespace-nowrap">REZERVE KRVI PO</span>
+                <span className="font-['Inter_Variable'] font-semibold text-[#434343] text-[8.862px] w-full whitespace-nowrap">KRVNIM GRUPAMA</span>
               </div>
             </div>
             {(
@@ -217,14 +206,17 @@ export default function HomeMobile() {
               </div>
             ))}
           </div>
+          <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] -mt-[12px] font-['DM_Sans_Variable'] font-normal leading-[1.45] opacity-60 relative shrink-0 text-[#919191] text-[14px] text-center">
+            Poslednje ažuriranje: 9 Septembar
+          </p>
         </div>
       </div>
 
       {/* ---------- Locations (desktop 503:1658, stacked) ---------- */}
       <div className="bg-[#e9f4fe] content-stretch flex flex-col gap-[20px] items-center overflow-clip px-[20px] py-[56px] relative shrink-0 w-full" data-node-id="351:1020">
         <div className="[word-break:break-word] content-stretch flex flex-col gap-[20px] items-center p-[20px] relative shrink-0 text-balance text-center w-full">
-          <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Archivo_Variable'] font-light leading-[1.45] relative shrink-0 text-[#483434] text-[16px] tracking-[1px] w-full" style={vw}>
-            Pronađi mesto. Izaberi termin.
+          <p className="font-['Archivo_Variable'] font-light leading-[1.2] relative shrink-0 text-[#483434] text-[32px] tracking-[-0.72px] w-full" style={vw}>
+            Pronađi mesto i vreme za davanje krvi
           </p>
           <p className="font-['DM_Sans_Variable'] font-normal leading-[1.2] relative shrink-0 text-[#5d6266] text-[24px] tracking-[-0.09px] w-full">
             Krv možeš da daš u Zavodu u Novom Sadu ili na nekoj od terenskih akcija širom Vojvodine. Pronađi lokaciju i vreme koji ti odgovaraju.
@@ -287,10 +279,10 @@ export default function HomeMobile() {
       <div className="bg-white content-stretch flex flex-col gap-[32px] items-center overflow-clip px-[20px] py-[56px] relative shrink-0 w-full" data-node-id="351:1090">
         <div className="[word-break:break-word] content-stretch flex flex-col gap-[20px] items-center p-[20px] relative shrink-0 text-[#483434] text-center w-full">
           <p className="font-['Archivo_Variable'] font-light leading-[1.2] relative shrink-0 text-[32px] tracking-[-0.72px] w-full" style={vw}>
-            Prvi put daješ krv? Tu smo za tebe.
+            Pre nego što dođeš...
           </p>
           <p className="font-['DM_Sans_Variable'] font-normal leading-[1.45] opacity-60 relative shrink-0 text-[16px] text-balance tracking-[-0.09px] w-full">
-            Svako ko redovno daje krv jednom je došao prvi put. Ako razmišljaš o svom prvom davanju, upoznaj se sa postupkom i dođi spremno. Naš tim je tu da te vodi kroz svaki korak.
+            Svako ko redovno daje krv jednom je došao prvi put. Saznaj šta te čeka i kako da se pripremiš. Naš tim je uz tebe od prvog koraka.
           </p>
         </div>
         <div className="cards-m flex gap-[22.5px] h-[471px] items-start relative shrink-0 w-[calc(100%+40px)] -mx-[20px] px-[20px] scroll-px-[20px] overflow-x-auto snap-x snap-mandatory after:content-[''] after:shrink-0 after:w-px">

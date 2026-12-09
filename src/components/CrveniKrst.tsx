@@ -7,9 +7,9 @@ import { getZoom } from '../lib/zoom'
  * point switches to state 2; scrolling back switches to state 1. The scroll
  * only triggers the switch — the transition itself plays on its own timing.
  *
- * State 1: "Lokalni Crveni krst je kontakt…" with the CPR photo left,
- *          volunteers top-right and the MIT tent bottom-right.
- * State 2: red cross + "Podrška je i u tvom mestu." Each photo swaps in place:
+ * State 1: red cross + "Podrška je i u tvom mestu." with the CPR group photo
+ *          left, the MIT tent top-right and the tent bottom-right.
+ * State 2: "Lokalni Crveni krst je kontakt…". Each photo swaps in place:
  *          the state 1 photo masks out upward and reveals the state 2 photo.
  *
  * Vertical positions are proportions of the 1080px design frame.
@@ -62,20 +62,20 @@ export default function CrveniKrst({ mobile = false }: { mobile?: boolean }) {
         <div ref={stageRef} data-state="idle" className="ck-stage sticky top-0 h-[100svh] w-full overflow-hidden bg-[#480c0c]">
           {/* photo slots: each swaps in place — the state 1 photo masks out upward, revealing the state 2 photo */}
           <div className="absolute left-[20px] top-0 w-[134px] h-[86px] overflow-hidden">
-            <img alt="" className="absolute inset-0 size-full object-cover" src="./assets/ck_cpr_group.jpg" />
-            <img alt="" className="ck-out absolute inset-0 size-full object-cover" src="./assets/ck_cpr_boy.jpg" />
+            <img alt="" className="absolute inset-0 size-full object-cover" src="./assets/ck_cpr_boy.jpg" />
+            <img alt="" className="ck-out absolute inset-0 size-full object-cover" src="./assets/ck_cpr_group.jpg" />
           </div>
           <div className="absolute right-0 top-[12%] w-[120px] h-[76px] overflow-hidden">
-            <img alt="" className="absolute inset-0 size-full object-cover" src="./assets/ck_mit.jpg" />
-            <img alt="" className="ck-out ck-out-2 absolute inset-0 size-full object-cover" src="./assets/ck_volunteers.jpg" />
+            <img alt="" className="absolute inset-0 size-full object-cover" src="./assets/ck_volunteers.jpg" />
+            <img alt="" className="ck-out ck-out-2 absolute inset-0 size-full object-cover" src="./assets/ck_mit.jpg" />
           </div>
           <div className="absolute right-0 bottom-[6%] w-[120px] h-[76px] overflow-hidden">
-            <img alt="" className="absolute inset-0 size-full object-cover" src="./assets/ck_tent.jpg" />
-            <img alt="" className="ck-out ck-out-3 absolute inset-0 size-full object-cover" src="./assets/ck_mit.jpg" />
+            <img alt="" className="absolute inset-0 size-full object-cover" src="./assets/ck_mit.jpg" />
+            <img alt="" className="ck-out ck-out-3 absolute inset-0 size-full object-cover" src="./assets/ck_tent.jpg" />
           </div>
 
-          {/* state 1 text */}
-          <div className="ck-one -translate-y-1/2 [word-break:break-word] absolute flex flex-col font-['Archivo_Variable'] font-normal gap-[24px] items-center left-[32px] right-[32px] text-center text-white top-1/2">
+          {/* state 2 text */}
+          <div className="ck-two -translate-y-1/2 [word-break:break-word] absolute flex flex-col font-['Archivo_Variable'] font-normal gap-[24px] items-center left-[32px] right-[32px] text-center text-white top-1/2">
             <p className="leading-[1.2] text-[28px] tracking-[-0.72px] text-balance" style={{ fontVariationSettings: '"wdth" 100' }}>
               Lokalni <span className="text-[#ee1c25]">Crveni krst</span> je kontakt za pojedince, kompanije i organizacije koji žele da se uključe.
             </p>
@@ -84,8 +84,8 @@ export default function CrveniKrst({ mobile = false }: { mobile?: boolean }) {
             </p>
           </div>
 
-          {/* state 2: red cross + text */}
-          <div className="ck-two -translate-y-1/2 absolute flex flex-col gap-[28px] items-center left-[32px] right-[32px] top-1/2 text-center">
+          {/* state 1: red cross + text */}
+          <div className="ck-one -translate-y-1/2 absolute flex flex-col gap-[28px] items-center left-[32px] right-[32px] top-1/2 text-center">
             <div className="flex flex-col gap-[10px] items-center relative shrink-0 w-[96px]">
               <img alt="" className="ck-cross block size-[96px]" src="./assets/ck_cross.png" />
               <img alt="1876" className="ck-year block h-[11px] w-[32px]" src="./assets/ck_1876.svg" />
@@ -115,20 +115,20 @@ export default function CrveniKrst({ mobile = false }: { mobile?: boolean }) {
 
         {/* photo slots: each swaps in place — the state 1 photo masks out upward, revealing the state 2 photo */}
         <div className="absolute left-0 w-[280px] overflow-hidden" style={{ top: TOP, height: MID }}>
-          <img alt="" className="absolute inset-0 size-full object-cover" src="./assets/ck_cpr_group.jpg" />
-          <img alt="" className="ck-out absolute inset-0 size-full object-cover" src="./assets/ck_cpr_boy.jpg" />
+          <img alt="" className="absolute inset-0 size-full object-cover" src="./assets/ck_cpr_boy.jpg" />
+          <img alt="" className="ck-out absolute inset-0 size-full object-cover" src="./assets/ck_cpr_group.jpg" />
         </div>
         <div className="absolute right-0 top-0 w-[280px] overflow-hidden" style={{ height: TOP }}>
-          <img alt="" className="absolute inset-0 size-full object-cover" src="./assets/ck_mit.jpg" />
-          <img alt="" className="ck-out ck-out-2 absolute inset-0 size-full object-cover" src="./assets/ck_volunteers.jpg" />
+          <img alt="" className="absolute inset-0 size-full object-cover" src="./assets/ck_volunteers.jpg" />
+          <img alt="" className="ck-out ck-out-2 absolute inset-0 size-full object-cover" src="./assets/ck_mit.jpg" />
         </div>
         <div className="absolute right-0 w-[280px] overflow-hidden" style={{ top: LOW, height: BOT }}>
-          <img alt="" className="absolute inset-0 size-full object-cover" src="./assets/ck_tent.jpg" />
-          <img alt="" className="ck-out ck-out-3 absolute inset-0 size-full object-cover" src="./assets/ck_mit.jpg" />
+          <img alt="" className="absolute inset-0 size-full object-cover" src="./assets/ck_mit.jpg" />
+          <img alt="" className="ck-out ck-out-3 absolute inset-0 size-full object-cover" src="./assets/ck_tent.jpg" />
         </div>
 
-        {/* state 1 text */}
-        <div className="ck-one -translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col font-['Archivo_Variable'] font-normal gap-[48px] items-start left-1/2 pb-[16px] text-center text-white top-[calc(50%+0.5px)] w-[1134px]">
+        {/* state 2 text */}
+        <div className="ck-two -translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col font-['Archivo_Variable'] font-normal gap-[48px] items-start left-1/2 pb-[16px] text-center text-white top-[calc(50%+0.5px)] w-[1134px]">
           <div className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] flex flex-col relative shrink-0 tracking-[-0.72px] w-full" style={{ fontVariationSettings: '"wdth" 100' }}>
             <p className="leading-[1.2] text-[56px] text-balance">
               Lokalni <span className="text-[#ee1c25]">Crveni krst</span> je
@@ -143,8 +143,8 @@ export default function CrveniKrst({ mobile = false }: { mobile?: boolean }) {
           </p>
         </div>
 
-        {/* state 2: red cross + text */}
-        <div className="ck-two -translate-x-1/2 -translate-y-1/2 absolute flex items-center justify-between left-[calc(50%+0.27px)] top-[calc(50%+0.17px)] w-[698.896px]">
+        {/* state 1: red cross + text */}
+        <div className="ck-one -translate-x-1/2 -translate-y-1/2 absolute flex items-center justify-between left-[calc(50%+0.27px)] top-[calc(50%+0.17px)] w-[698.896px]">
           <div className="flex flex-col gap-[18px] items-center relative shrink-0 w-[186.896px]">
             {/* "1877" is invisible in the design; kept as a spacer so the cross sits where it is designed */}
             <div className="h-[21.726px] w-[63.029px]" />

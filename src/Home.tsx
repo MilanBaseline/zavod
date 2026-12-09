@@ -90,6 +90,25 @@ function NavItem({ className, property1 = true }: NavItemProps) {
   );
 }
 
+// "Pre nego što dođeš..." cards
+const FIRST_CARDS = [
+  {
+    num: '01',
+    title: 'Prvi put dajem krv',
+    text: 'Saznaj kako da se pripremiš, šta da poneseš i koliko vremena da izdvojiš. Vodimo te kroz prvo davanje, od prijave do odmora.',
+    img: imgFrame5,
+    pos: '30% 40%',
+  },
+  {
+    num: '02',
+    title: 'Da li mogu da dam krv?',
+    text: 'Uzimaš lekove ili se oporavljaš od prehlade? Pogledaj osnovne uslove za davanje krvi i saznaj kada je potrebno da sačekaš.',
+    img: imgFrame11,
+    pos: '50% 30%',
+  },
+]
+const FIRST_CARD_SHADE = 'linear-gradient(180deg, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, 0.55) 70%, rgba(0, 0, 0, 0.92) 100%)'
+
 export default function Home() {
   useReveal()
   useOrbitIn('503:304')
@@ -178,29 +197,32 @@ export default function Home() {
       )}
       <div className="bg-white content-stretch flex h-[980px] items-center justify-center overflow-clip px-[126px] py-[44px] relative shrink-0 w-full" data-node-id="503:79">
         <div className="content-stretch flex gap-[84px] h-full items-center relative shrink-0 w-[1280px]" data-node-id="503:80">
-          <div className="content-stretch flex flex-[1_0_0] flex-col gap-[24px] h-full items-start justify-center min-w-px p-[24px] relative" data-node-id="503:81">
+          <div className="content-stretch flex flex-[1_0_0] flex-col gap-[28px] h-full items-start justify-center min-w-px p-[24px] relative" data-node-id="503:81">
             <div className="relative shrink-0 size-[32px]" data-node-id="503:82">
               <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgGroup45} />
             </div>
-            <p className="[word-break:break-word] font-['Archivo_Variable'] font-light leading-[55.2px] min-w-full relative shrink-0 text-[#483434] text-[40px] tracking-[-0.72px] w-[min-content]" data-node-id="503:85" style={{ fontVariationSettings: '"wdth" 100' }}>{`Davaoci svih krvnih grupa svakog dana pomažu da krv bude dostupna onima kojima je potrebna. `}</p>
-            <p className="[word-break:break-word] font-['DM_Sans_Variable'] font-normal leading-[36px] min-w-full opacity-60 relative shrink-0 text-[#483434] text-[22px] text-balance tracking-[-0.72px] w-[min-content]" data-node-id="503:86">
-              Pogledaj trenutno stanje rezervi i pridruži im se
+            <p className="[word-break:break-word] font-['Archivo_Variable'] font-light leading-[1.2] relative shrink-0 text-[#483434] text-[56px] tracking-[-0.72px] w-full" data-node-id="503:85" style={{ fontVariationSettings: '"wdth" 100' }}>
+              Trenutne rezerve krvi
             </p>
-            <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] [word-break:break-word] font-['DM_Sans_Variable'] font-normal leading-[36px] min-w-full opacity-60 relative shrink-0 text-[#919191] text-[14px] text-balance w-[min-content]" data-node-id="503:87">
-              Poslednje ažuriranje: 9 Septembar
+            <p className="[word-break:break-word] font-['DM_Sans_Variable'] font-normal leading-[1.2] max-w-[540px] relative shrink-0 text-[#5d6266] text-[30px] tracking-[-0.09px] w-full" data-node-id="503:86">
+              Davaoci svih krvnih grupa svakog dana pomažu da krv bude dostupna onima kojima je potrebna. I kada su rezerve tvoje grupe dovoljne, tvoj dolazak pomaže da tako i ostane.
             </p>
+            <div className="bg-[#d32027] content-stretch flex items-start mt-[4px] px-[28px] py-[14px] relative rounded-[86px] shrink-0">
+              <p className="font-['DM_Sans_Variable'] font-semibold leading-[normal] relative shrink-0 text-[14px] text-white whitespace-nowrap">Gde mogu da dam krv?</p>
+            </div>
           </div>
+          <div className="flex flex-col gap-[36px] items-center relative shrink-0">
           <div className="grid-cols-[max-content] grid-rows-[max-content] inline-grid leading-[0] place-items-start relative shrink-0" data-node-id="503:88">
             <div className="col-1 content-stretch flex flex-col gap-[8.287px] items-start ml-[27.66px] mt-[24.79px] px-[71.265px] py-[202.194px] relative row-1 size-[439.73px]" data-node-id="503:89">
               <div className="absolute left-0 size-[439.73px] top-0" data-node-id="503:90" data-name="Radijalni prikaz rezervi">
                 <ReserveChart />
               </div>
-              <div className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute content-stretch flex flex-col gap-[5.497px] items-center leading-[normal] left-[calc(50%-0.07px)] not-italic text-center top-[calc(50%+0.26px)] w-[131.919px]" data-node-id="503:107">
-                <p className="font-['Inter_Variable'] font-medium relative shrink-0 text-[#737373] text-[12.093px] w-full" data-node-id="503:108">
-                  NIVO
+              <div className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute content-stretch flex flex-col gap-[4px] items-center leading-[normal] left-[calc(50%-0.07px)] not-italic text-center top-[calc(50%+0.26px)] w-[150px]" data-node-id="503:107">
+                <p className="font-['Inter_Variable'] font-semibold relative shrink-0 text-[#434343] text-[13.192px] w-full whitespace-nowrap" data-node-id="503:108">
+                  REZERVE KRVI PO
                 </p>
-                <p className="font-['Inter_Variable'] font-semibold relative shrink-0 text-[#434343] text-[13.192px] w-full" data-node-id="503:109">
-                  REZERVI
+                <p className="font-['Inter_Variable'] font-semibold relative shrink-0 text-[#434343] text-[13.192px] w-full whitespace-nowrap" data-node-id="503:109">
+                  KRVNIM GRUPAMA
                 </p>
               </div>
             </div>
@@ -269,12 +291,16 @@ export default function Home() {
               </p>
             </div>
           </div>
+          <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['DM_Sans_Variable'] font-normal leading-[1.3] opacity-60 relative shrink-0 text-[#919191] text-[14px] text-center whitespace-nowrap" data-node-id="503:87">
+            Poslednje ažuriranje: 9 Septembar
+          </p>
+          </div>
         </div>
       </div>
       <div className="bg-[#e9f4fe] content-stretch flex flex-col gap-[32px] items-center justify-center overflow-clip px-[270px] py-[126px] relative shrink-0 w-full" data-node-id="503:1658">
         <div className="[word-break:break-word] content-stretch flex flex-col gap-[22px] items-center justify-center px-[24px] py-[44px] relative shrink-0 text-balance text-center w-full" data-node-id="503:1659" data-name="Container">
-          <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Archivo_Variable'] font-light leading-[55.2px] relative shrink-0 text-[#483434] text-[18px] tracking-[1px] w-full" data-node-id="503:1660" style={{ fontVariationSettings: '"wdth" 100' }}>
-            Pronađi mesto. Izaberi termin.
+          <p className="font-['Archivo_Variable'] font-light leading-[1.2] relative shrink-0 text-[#483434] text-[56px] tracking-[-0.72px] w-full" data-node-id="503:1660" style={{ fontVariationSettings: '"wdth" 100' }}>
+            Pronađi mesto i vreme za davanje krvi
           </p>
           <p className="font-['DM_Sans_Variable'] font-normal leading-[1.2] relative shrink-0 text-[#5d6266] text-[30px] tracking-[-0.09px] w-full" data-node-id="503:1661">
             Krv možeš da daš u Zavodu u Novom Sadu ili na nekoj od terenskih akcija širom Vojvodine. Pronađi lokaciju i vreme koji ti odgovaraju.
@@ -351,109 +377,27 @@ export default function Home() {
       <div className="bg-white content-stretch flex flex-col gap-[32px] items-center overflow-clip px-[40px] py-[200px] relative shrink-0 w-full" data-node-id="503:204">
         <div className="[word-break:break-word] content-stretch flex flex-col gap-[24px] items-center justify-center px-[64px] py-[44px] relative shrink-0 text-[#483434] text-center w-[878px]" data-node-id="503:205" data-name="Container">
           <p className="font-['Archivo_Variable'] font-light leading-[55.2px] relative shrink-0 text-[48px] tracking-[-0.72px] whitespace-nowrap" data-node-id="503:206" style={{ fontVariationSettings: '"wdth" 100' }}>
-            Prvi put daješ krv? Tu smo za tebe.
+            Pre nego što dođeš...
           </p>
-          <p className="font-['DM_Sans_Variable'] font-normal leading-[22.5px] min-w-full opacity-60 relative shrink-0 text-[18px] text-balance tracking-[-0.09px] w-[min-content]" data-node-id="503:207">
-            Svako ko redovno daje krv jednom je došao prvi put. Ako razmišljaš o svom prvom davanju, upoznaj se sa postupkom i dođi spremno. Naš tim je tu da te vodi kroz svaki korak.
+          <p className="font-['DM_Sans_Variable'] font-normal leading-[1.45] max-w-[560px] opacity-60 relative shrink-0 text-[18px] text-balance tracking-[-0.09px] w-full" data-node-id="503:207">
+            Svako ko redovno daje krv jednom je došao prvi put. Saznaj šta te čeka i kako da se pripremiš. Naš tim je uz tebe od prvog koraka.
           </p>
         </div>
         <div className="content-stretch flex flex-col items-start relative shrink-0 w-[1360px]" data-node-id="503:208">
           <div className="content-stretch flex gap-[16px] h-[628px] items-start relative shrink-0 w-full" data-node-id="503:209" data-name="Frame">
-            <div className="content-stretch flex flex-[1_0_0] flex-col gap-[24px] h-full items-center justify-end min-w-px overflow-clip px-[32px] py-[48px] relative rounded-[24px]" data-node-id="503:210" data-name="Frame">
-              <div aria-hidden className="absolute inset-0 pointer-events-none rounded-[24px]">
-                <div className="absolute bg-[#fafaf4] inset-0 rounded-[24px]" />
-                <div className="absolute inset-0 overflow-hidden rounded-[24px]">
-                  <img alt="" className="absolute h-[107.43%] left-[138.61%] max-w-none top-[0.06%] w-[-193.75%]" src={imgFrame} />
+            {FIRST_CARDS.map((c) => (
+              <div key={c.num} className="content-stretch flex flex-[1_0_0] flex-col gap-[24px] h-full items-center justify-end min-w-px overflow-clip px-[32px] py-[48px] relative rounded-[24px]">
+                <div aria-hidden className="absolute inset-0 pointer-events-none rounded-[24px] overflow-hidden">
+                  <img alt="" className="absolute inset-0 max-w-none object-cover size-full" style={{ objectPosition: c.pos }} src={c.img} />
+                  <div className="absolute inset-0" style={{ backgroundImage: FIRST_CARD_SHADE }} />
                 </div>
-                <div className="absolute inset-0 overflow-hidden rounded-[24px]">
-                  <img alt="" className="absolute h-[99.84%] left-[163.9%] max-w-none top-[0.07%] w-[-200.07%]" src={imgFrame1} />
-                </div>
-                <div className="absolute inset-0 overflow-hidden rounded-[24px]">
-                  <img alt="" className="absolute h-[102.53%] left-[-34.51%] max-w-none top-[-2.58%] w-[180.87%]" src={imgFrame2} />
-                </div>
-                <div className="absolute inset-0 overflow-hidden rounded-[24px]">
-                  <img alt="" className="absolute h-[147.56%] left-[-58.72%] max-w-none top-0 w-[217.44%]" src={imgFrame3} />
-                </div>
-                <div className="absolute inset-0 overflow-hidden rounded-[24px]">
-                  <img alt="" className="absolute h-[102.66%] left-[-31.66%] max-w-none top-[-2.71%] w-[163.68%]" src={imgFrame4} />
-                </div>
-                <div className="absolute inset-0 overflow-hidden rounded-[24px]">
-                  <img alt="" className="absolute h-[100.02%] left-[-14.35%] max-w-none top-[-0.06%] w-[147.38%]" src={imgFrame5} />
-                </div>
-                <div className="absolute inset-0 rounded-[24px]" style={{ backgroundImage: "linear-gradient(179.99999999999926deg, rgba(255, 255, 255, 0) 64.968%, rgba(255, 255, 255, 0.6) 100%), linear-gradient(180deg, rgba(255, 255, 255, 0) 53.424%, rgba(255, 255, 255, 0.6) 100%)" }} />
-              </div>
-              <p className="[word-break:break-word] font-['DM_Sans_Variable'] font-light leading-[normal] relative shrink-0 text-[18px] text-black text-center w-[24px]" data-node-id="503:211">
-                01
-              </p>
-              <div className="[word-break:break-word] content-stretch flex flex-col gap-[10px] items-start relative shrink-0 text-center w-full" data-node-id="503:212" data-name="Frame">
-                <p className="font-['DM_Sans_Variable'] font-bold leading-[normal] relative shrink-0 text-[#2d2d2d] text-[24px] tracking-[-1px] w-full" data-node-id="503:213">
-                  Mogu li da dam krv?
-                </p>
-                <p className="font-['DM_Sans_Variable'] font-normal leading-[1.6] relative shrink-0 text-[#7b7b7b] text-[15px] text-balance w-full" data-node-id="503:214">
-                  Pogledaj osnovne uslove i pronađi odgovore na nedoumice o davanju krvi.
-                </p>
-              </div>
-            </div>
-            <div className="content-stretch flex flex-[1_0_0] flex-col gap-[24px] h-full items-center justify-end min-w-px overflow-clip px-[32px] py-[48px] relative rounded-[24px]" data-node-id="503:215" data-name="Frame">
-              <div aria-hidden className="absolute inset-0 pointer-events-none rounded-[24px]">
-                <div className="absolute bg-[#fafaf4] inset-0 rounded-[24px]" />
-                <div className="absolute inset-0 overflow-hidden rounded-[24px]">
-                  <img alt="" className="absolute h-[99.97%] left-[-27.26%] max-w-none top-[0.01%] w-[133.33%]" src={imgFrame6} />
-                </div>
-                <div className="absolute inset-0 overflow-hidden rounded-[24px]">
-                  <img alt="" className="absolute h-[99.94%] left-[-23.33%] max-w-none top-0 w-[146.67%]" src={imgFrame7} />
-                </div>
-                <div className="absolute inset-0 rounded-[24px]" style={{ backgroundImage: "linear-gradient(180deg, rgba(0, 0, 0, 0) 72.611%, rgba(0, 0, 0, 0.6) 100%), linear-gradient(180deg, rgba(0, 0, 0, 0) 53.424%, rgba(0, 0, 0, 0.6) 100%)" }} />
-                <div className="absolute inset-0 overflow-hidden rounded-[24px]">
-                  <img alt="" className="absolute h-[111.79%] left-[-23.13%] max-w-none top-[-11.15%] w-[146.25%]" src={imgFrame8} />
-                </div>
-                <div className="absolute inset-0 rounded-[24px]" style={{ backgroundImage: "linear-gradient(180deg, rgba(0, 0, 0, 0) 72.611%, rgba(0, 0, 0, 0.6) 100%), linear-gradient(180deg, rgba(0, 0, 0, 0) 53.424%, rgba(0, 0, 0, 0.6) 100%)" }} />
-                <img alt="" className="absolute max-w-none object-cover rounded-[24px] size-full" src={imgFrame9} />
-                <div className="absolute inset-0 rounded-[24px]" style={{ backgroundImage: "linear-gradient(180deg, rgba(0, 0, 0, 0) 72.611%, rgba(0, 0, 0, 0.6) 100%), linear-gradient(180deg, rgba(0, 0, 0, 0) 53.424%, rgba(0, 0, 0, 0.6) 100%)" }} />
-                <div className="absolute inset-0 overflow-hidden rounded-[24px]">
-                  <img alt="" className="absolute h-[147.83%] left-[-93.88%] max-w-none top-[-44.25%] w-[269.65%]" src={imgFrame10} />
+                <p className="font-['DM_Sans_Variable'] font-light leading-[normal] relative shrink-0 text-[#e2e2e2] text-[18px] text-center">{c.num}</p>
+                <div className="[word-break:break-word] content-stretch flex flex-col gap-[10px] items-center relative shrink-0 text-center w-full max-w-[460px]">
+                  <p className="font-['DM_Sans_Variable'] font-bold leading-[normal] relative shrink-0 text-[24px] text-white tracking-[-1px] w-full">{c.title}</p>
+                  <p className="font-['DM_Sans_Variable'] font-normal leading-[1.6] relative shrink-0 text-[#e6e6e6] text-[15px] text-balance w-full">{c.text}</p>
                 </div>
               </div>
-              <p className="[word-break:break-word] font-['DM_Sans_Variable'] font-light leading-[normal] relative shrink-0 text-[#101010] text-[18px] text-center w-[24px]" data-node-id="503:216">
-                02
-              </p>
-              <div className="[word-break:break-word] content-stretch flex flex-col gap-[10px] items-start relative shrink-0 text-center w-[268px]" data-node-id="503:217" data-name="Frame">
-                <p className="font-['DM_Sans_Variable'] font-bold leading-[normal] relative shrink-0 text-[#303030] text-[24px] tracking-[-1px] w-full" data-node-id="503:218">
-                  Kako da se pripremim?
-                </p>
-                <p className="font-['DM_Sans_Variable'] font-normal leading-[1.6] relative shrink-0 text-[#9d9d9d] text-[15px] text-balance w-full" data-node-id="503:219">
-                  Saznaj šta treba da uradiš pre dolaska i šta da poneseš.
-                </p>
-              </div>
-              <div className="absolute contents left-[541.75px] top-[184.5px]" data-node-id="503:220">
-                <div className="absolute h-[81.108px] left-[541.75px] top-[184.5px] w-[198.959px]" data-node-id="503:221" data-name="Mask group">
-                  <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgMaskGroup} />
-                </div>
-              </div>
-            </div>
-            <div className="content-stretch flex flex-[1_0_0] flex-col gap-[24px] h-full items-center justify-end min-w-px overflow-clip px-[32px] py-[48px] relative rounded-[24px]" data-node-id="503:224" data-name="Frame">
-              <div aria-hidden className="absolute inset-0 pointer-events-none rounded-[24px]">
-                <div className="absolute bg-[#fafaf4] inset-0 rounded-[24px]" />
-                <div className="absolute inset-0 overflow-hidden rounded-[24px]">
-                  <img alt="" className="absolute h-[99.97%] left-[-27.26%] max-w-none top-[0.01%] w-[133.33%]" src={imgFrame6} />
-                </div>
-                <div className="absolute inset-0 overflow-hidden rounded-[24px]">
-                  <img alt="" className="absolute h-[103.52%] left-[-27.79%] max-w-none top-[-3.57%] w-[155.54%]" src={imgFrame11} />
-                </div>
-                <div className="absolute inset-0 rounded-[24px]" style={{ backgroundImage: "linear-gradient(179.99999999999926deg, rgba(0, 0, 0, 0) 64.968%, rgba(0, 0, 0, 0.6) 100%), linear-gradient(180deg, rgba(0, 0, 0, 0) 53.424%, rgba(0, 0, 0, 0.6) 100%)" }} />
-              </div>
-              <p className="[word-break:break-word] font-['DM_Sans_Variable'] font-light leading-[normal] relative shrink-0 text-[#e2e2e2] text-[18px] text-center w-[24px]" data-node-id="503:225">
-                03
-              </p>
-              <div className="[word-break:break-word] content-stretch flex flex-col gap-[10px] items-start relative shrink-0 text-center w-full" data-node-id="503:226" data-name="Frame">
-                <p className="font-['DM_Sans_Variable'] font-bold leading-[normal] relative shrink-0 text-[24px] text-white tracking-[-1px] w-full" data-node-id="503:227">
-                  Kako izgleda davanje?
-                </p>
-                <p className="font-['DM_Sans_Variable'] font-normal leading-[1.6] relative shrink-0 text-[#d8d8d8] text-[15px] text-balance w-full" data-node-id="503:228">
-                  Upoznaj svaki korak, od dolaska i pregleda do odmora nakon davanja.
-                </p>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </div>

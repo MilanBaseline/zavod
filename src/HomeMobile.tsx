@@ -281,9 +281,6 @@ export default function HomeMobile() {
           <p className="font-['Archivo_Variable'] font-light leading-[1.2] relative shrink-0 text-[32px] tracking-[-0.72px] w-full" style={vw}>
             Pre nego što dođeš...
           </p>
-          <p className="font-['DM_Sans_Variable'] font-normal leading-[1.45] opacity-60 relative shrink-0 text-[16px] text-balance tracking-[-0.09px] w-full">
-            Svako ko redovno daje krv jednom je došao prvi put. Saznaj šta te čeka i kako da se pripremiš. Naš tim je uz tebe od prvog koraka.
-          </p>
         </div>
         <div className="cards-m flex gap-[22.5px] h-[471px] items-start relative shrink-0 w-[calc(100%+40px)] -mx-[20px] px-[20px] scroll-px-[20px] overflow-x-auto snap-x snap-mandatory after:content-[''] after:shrink-0 after:w-px">
           {CARDS.map((c) => (
@@ -293,11 +290,11 @@ export default function HomeMobile() {
                 <div className="absolute inset-0 overflow-hidden">{c.img}</div>
                 <div className="absolute inset-0" style={{ backgroundImage: c.gradient }} />
               </div>
-              <p className={`font-['DM_Sans_Variable'] font-light leading-[normal] relative shrink-0 text-[14px] text-center ${c.numColor}`}>{c.num}</p>
               <div className="[word-break:break-word] content-stretch flex flex-col gap-[8px] items-center relative shrink-0 text-center w-full max-w-[277px]">
-                <p className={`font-['DM_Sans_Variable'] font-bold leading-[normal] relative shrink-0 text-[20px] tracking-[-0.75px] w-full ${c.titleColor}`}>{c.title}</p>
+                <p className={`font-['DM_Sans_Variable'] font-bold leading-[normal] relative shrink-0 text-[22px] tracking-[-0.75px] w-full ${c.titleColor}`}>{c.title}</p>
                 <p className={`font-['DM_Sans_Variable'] font-normal leading-[1.6] relative shrink-0 text-[13px] text-balance w-full ${c.textColor}`}>{c.text}</p>
               </div>
+              <p className="font-['DM_Sans_Variable'] font-normal leading-[normal] relative shrink-0 text-[16px] text-white">Saznaj više</p>
             </div>
           ))}
         </div>

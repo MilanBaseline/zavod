@@ -379,9 +379,6 @@ export default function Home() {
           <p className="font-['Archivo_Variable'] font-light leading-[55.2px] relative shrink-0 text-[48px] tracking-[-0.72px] whitespace-nowrap" data-node-id="503:206" style={{ fontVariationSettings: '"wdth" 100' }}>
             Pre nego što dođeš...
           </p>
-          <p className="font-['DM_Sans_Variable'] font-normal leading-[1.45] max-w-[560px] opacity-60 relative shrink-0 text-[18px] text-balance tracking-[-0.09px] w-full" data-node-id="503:207">
-            Svako ko redovno daje krv jednom je došao prvi put. Saznaj šta te čeka i kako da se pripremiš. Naš tim je uz tebe od prvog koraka.
-          </p>
         </div>
         <div className="content-stretch flex flex-col items-start relative shrink-0 w-[1360px]" data-node-id="503:208">
           <div className="content-stretch flex gap-[16px] h-[628px] items-start relative shrink-0 w-full" data-node-id="503:209" data-name="Frame">
@@ -391,11 +388,11 @@ export default function Home() {
                   <img alt="" className="absolute inset-0 max-w-none object-cover size-full" style={{ objectPosition: c.pos }} src={c.img} />
                   <div className="absolute inset-0" style={{ backgroundImage: FIRST_CARD_SHADE }} />
                 </div>
-                <p className="font-['DM_Sans_Variable'] font-light leading-[normal] relative shrink-0 text-[#e2e2e2] text-[18px] text-center">{c.num}</p>
                 <div className="[word-break:break-word] content-stretch flex flex-col gap-[10px] items-center relative shrink-0 text-center w-full max-w-[460px]">
-                  <p className="font-['DM_Sans_Variable'] font-bold leading-[normal] relative shrink-0 text-[24px] text-white tracking-[-1px] w-full">{c.title}</p>
+                  <p className="font-['DM_Sans_Variable'] font-bold leading-[normal] relative shrink-0 text-[28px] text-white tracking-[-1px] w-full">{c.title}</p>
                   <p className="font-['DM_Sans_Variable'] font-normal leading-[1.6] relative shrink-0 text-[#e6e6e6] text-[15px] text-balance w-full">{c.text}</p>
                 </div>
+                <p className="font-['DM_Sans_Variable'] font-normal leading-[normal] relative shrink-0 text-[18px] text-white">Saznaj više</p>
               </div>
             ))}
           </div>

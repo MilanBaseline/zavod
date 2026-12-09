@@ -131,20 +131,24 @@ export default function Home() {
         <div className="absolute content-stretch flex flex-col h-[calc(100svh/var(--z,1))] min-h-[640px] isolate items-center left-0 top-0 w-full" data-node-id="503:794" data-name="Hero frame">
           <div className="bg-white content-stretch flex gap-[10px] h-[64px] items-center justify-end p-[16px] relative shrink-0 w-full z-[2]" data-node-id="503:795" data-name="Hero">
             <div className="content-stretch flex flex-[1_0_0] items-center min-w-px relative" data-node-id="503:796">
-              <NavItem className="content-stretch flex items-center justify-center px-[12px] py-[8px] relative shrink-0" />
-              <div className="content-stretch flex items-center justify-center px-[12px] py-[8px] relative shrink-0" data-node-id="503:798" data-name="Nav-Item">
-                <p className="[word-break:break-word] font-['DM_Sans_Variable'] font-medium leading-[normal] relative shrink-0 text-[#a2a2a2] text-[13px] whitespace-nowrap" data-node-id="I503:798;234:989">
-                  Akcije i mesta
+              <div className="content-stretch flex items-center justify-center px-[12px] py-[8px] relative shrink-0" data-name="Nav-Item">
+                <p className="[word-break:break-word] font-['DM_Sans_Variable'] font-medium leading-[normal] relative shrink-0 text-[#a2a2a2] text-[13px] whitespace-nowrap">
+                  Prvi put dajem krv
                 </p>
               </div>
-              <div className="content-stretch flex items-center justify-center px-[12px] py-[8px] relative shrink-0" data-node-id="503:799" data-name="Nav-Item">
-                <p className="[word-break:break-word] font-['DM_Sans_Variable'] font-medium leading-[normal] relative shrink-0 text-[#a2a2a2] text-[13px] whitespace-nowrap" data-node-id="I503:799;234:989">
-                  O nama
+              <div className="content-stretch flex items-center justify-center px-[12px] py-[8px] relative shrink-0" data-name="Nav-Item">
+                <p className="[word-break:break-word] font-['DM_Sans_Variable'] font-medium leading-[normal] relative shrink-0 text-[#a2a2a2] text-[13px] whitespace-nowrap">
+                  Da li mogu da dam krv?
                 </p>
               </div>
-              <div className="content-stretch flex items-center justify-center px-[12px] py-[8px] relative shrink-0" data-node-id="503:800" data-name="Nav-Item">
-                <p className="[word-break:break-word] font-['DM_Sans_Variable'] font-medium leading-[normal] relative shrink-0 text-[#a2a2a2] text-[13px] whitespace-nowrap" data-node-id="I503:800;234:989">
-                  Pitanja i odgovori
+              <div className="content-stretch flex items-center justify-center px-[12px] py-[8px] relative shrink-0" data-name="Nav-Item">
+                <p className="[word-break:break-word] font-['DM_Sans_Variable'] font-medium leading-[normal] relative shrink-0 text-[#a2a2a2] text-[13px] whitespace-nowrap">
+                  Zašto je davanje važno
+                </p>
+              </div>
+              <div className="content-stretch flex items-center justify-center px-[12px] py-[8px] relative shrink-0" data-name="Nav-Item">
+                <p className="[word-break:break-word] font-['DM_Sans_Variable'] font-medium leading-[normal] relative shrink-0 text-[#a2a2a2] text-[13px] whitespace-nowrap">
+                  Organizuj akciju
                 </p>
               </div>
             </div>
